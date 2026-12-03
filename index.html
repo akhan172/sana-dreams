@@ -3,1376 +3,1697 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>60-Day Grind Tracker — Abrar</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@400;500;700;800&display=swap" rel="stylesheet">
+<title>30-Day Java Backend Interview Sprint Tracker · Dec 2026</title>
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
   :root {
-    --bg: #0a0a0a;
-    --surface: #111111;
-    --surface2: #1a1a1a;
-    --surface3: #222222;
-    --border: #2a2a2a;
-    --border2: #333333;
-    --text: #f0f0f0;
-    --text2: #888888;
-    --text3: #555555;
-    --accent: #7fff6e;
-    --accent2: #3dd9b3;
-    --amber: #ffb347;
-    --red: #ff6b6b;
-    --purple: #a78bfa;
-    --blue: #60a5fa;
-    --font-display: 'Syne', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface-hover: #1f242c;
+    --border: #30363d;
+    --text: #e6edf3;
+    --text-muted: #8b949e;
+    --accent: #58a6ff;
+    --accent-dim: rgba(88, 166, 255, 0.15);
+    --green: #3fb950;
+    --green-dim: rgba(63, 185, 80, 0.15);
+    --yellow: #d29922;
+    --yellow-dim: rgba(210, 153, 34, 0.15);
+    --red: #f85149;
+    --red-dim: rgba(248, 81, 73, 0.15);
+    --purple: #bc8cff;
+    --purple-dim: rgba(188, 140, 255, 0.15);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
   }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: var(--font-mono);
-    min-height: 100vh;
-    padding: 0;
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    padding-bottom: 60px;
   }
 
-  /* HEADER */
-  .header {
+  header {
+    background: var(--surface);
     border-bottom: 1px solid var(--border);
-    padding: 1.5rem 2rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+    padding: 16px 24px;
     position: sticky;
     top: 0;
-    background: var(--bg);
     z-index: 100;
   }
 
-  .header-left h1 {
-    font-family: var(--font-display);
-    font-size: 1.1rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--accent);
+  .header-top {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
   }
 
-  .header-left p {
-    font-size: 0.7rem;
-    color: var(--text3);
-    margin-top: 2px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-
-  .header-right {
+  .title-block h1 {
+    font-size: 1.25rem;
+    font-weight: 700;
     display: flex;
     align-items: center;
-    gap: 1rem;
+    gap: 10px;
   }
 
-  .day-counter {
-    text-align: right;
-  }
-
-  .day-counter .day-num {
-    font-family: var(--font-display);
-    font-size: 1.8rem;
-    font-weight: 800;
-    color: var(--accent);
-    line-height: 1;
-  }
-
-  .day-counter .day-label {
-    font-size: 0.65rem;
-    color: var(--text3);
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-  }
-
-  /* TABS */
-  .tabs {
-    display: flex;
-    gap: 0;
-    border-bottom: 1px solid var(--border);
-    padding: 0 2rem;
-    background: var(--bg);
-    overflow-x: auto;
-  }
-
-  .tab {
-    padding: 0.75rem 1.25rem;
-    font-family: var(--font-mono);
+  .badge {
     font-size: 0.72rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--text3);
-    cursor: pointer;
-    border-bottom: 2px solid transparent;
-    transition: all 0.15s;
-    white-space: nowrap;
-    background: none;
-    border-top: none;
-    border-left: none;
-    border-right: none;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-family: var(--font-mono);
+    font-weight: 600;
   }
 
-  .tab:hover { color: var(--text2); }
-  .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .badge-blue { background: var(--accent-dim); color: var(--accent); border: 1px solid rgba(88,166,255,0.3); }
+  .badge-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(63,185,80,0.3); }
+  .badge-yellow { background: var(--yellow-dim); color: var(--yellow); border: 1px solid rgba(210,153,34,0.3); }
+  .badge-purple { background: var(--purple-dim); color: var(--purple); border: 1px solid rgba(188,140,255,0.3); }
+  .badge-red { background: var(--red-dim); color: var(--red); border: 1px solid rgba(248,81,73,0.3); }
 
-  /* MAIN */
-  .main { padding: 1.5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  .subtitle {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
 
-  /* STATS ROW */
-  .stats-row {
+  .controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    background: var(--surface-hover);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.82rem;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    transition: all 0.15s;
+  }
+
+  button:hover { border-color: var(--text-muted); }
+  button.primary { background: var(--accent); color: #0d1117; border-color: var(--accent); font-weight: 600; }
+  button.primary:hover { opacity: 0.9; }
+  button.danger:hover { border-color: var(--red); color: var(--red); }
+
+  .stats-bar {
+    max-width: 1280px;
+    margin: 16px auto 0;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 10px;
   }
 
   .stat-card {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+
+  .stat-label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+  .stat-value { font-size: 1.2rem; font-weight: 700; font-family: var(--font-mono); margin-top: 2px; }
+  .progress-track { height: 5px; background: var(--border); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--green); transition: width 0.3s ease; }
+
+  nav.tabs {
+    max-width: 1280px;
+    margin: 20px auto 0;
+    padding: 0 24px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tab-btn {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    padding: 10px 14px;
+    color: var(--text-muted);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+
+  main {
+    max-width: 1280px;
+    margin: 24px auto;
+    padding: 0 24px;
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Grid & Cards */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 16px;
+  }
+
+  .card h2 { font-size: 1.05rem; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; }
+  .card h3 { font-size: 0.92rem; color: var(--accent); margin: 14px 0 8px; }
+
+  /* Day Navigator */
+  .day-selector {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+
+  .day-pill {
+    min-width: 58px;
+    padding: 8px 6px;
+    text-align: center;
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 8px;
-    padding: 1rem;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: all 0.15s;
   }
 
-  .stat-card .stat-val {
-    font-family: var(--font-display);
-    font-size: 1.8rem;
-    font-weight: 800;
-    line-height: 1;
+  .day-pill:hover { border-color: var(--accent); }
+  .day-pill.active { background: var(--accent-dim); border-color: var(--accent); }
+  .day-pill.done { border-color: var(--green); }
+  .day-pill.done .dp-num { color: var(--green); }
+  .day-pill.checkpoint { box-shadow: inset 0 -3px 0 var(--purple); }
+  .dp-num { font-weight: 700; font-size: 0.85rem; font-family: var(--font-mono); }
+  .dp-date { font-size: 0.7rem; color: var(--text-muted); }
+
+  .day-detail-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+  }
+
+  .block-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .block-item {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .block-item input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    margin-top: 3px;
+    accent-color: var(--green);
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .block-time {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .block-text { font-size: 0.9rem; margin-top: 2px; }
+  .block-item.checked .block-text { text-decoration: line-through; color: var(--text-muted); }
+
+  .meta-box {
+    background: var(--bg);
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    font-size: 0.86rem;
+    margin-top: 10px;
+  }
+
+  .meta-box.check-box { border-left-color: var(--yellow); }
+
+  /* Forms & Inputs */
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .field label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
     margin-bottom: 4px;
   }
 
-  .stat-card .stat-lbl {
-    font-size: 0.65rem;
-    color: var(--text3);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-
-  .stat-green .stat-val { color: var(--accent); }
-  .stat-amber .stat-val { color: var(--amber); }
-  .stat-blue .stat-val { color: var(--blue); }
-  .stat-purple .stat-val { color: var(--purple); }
-  .stat-teal .stat-val { color: var(--accent2); }
-
-  /* PROGRESS BAR */
-  .progress-wrap {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1rem 1.25rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .progress-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.6rem;
-  }
-
-  .progress-header span {
-    font-size: 0.7rem;
-    color: var(--text3);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-  }
-
-  .progress-header strong {
-    font-family: var(--font-display);
-    font-size: 0.85rem;
-    color: var(--accent);
-  }
-
-  .progress-track {
-    height: 6px;
-    background: var(--surface3);
-    border-radius: 3px;
-    overflow: hidden;
-  }
-
-  .progress-fill {
-    height: 100%;
-    background: var(--accent);
-    border-radius: 3px;
-    transition: width 0.5s ease;
-  }
-
-  /* SURGERY BANNER */
-  .surgery-banner {
-    background: #1a0f0f;
-    border: 1px solid #3d1f1f;
-    border-radius: 8px;
-    padding: 0.75rem 1rem;
-    font-size: 0.72rem;
-    color: #ff9999;
-    margin-bottom: 1.5rem;
-    display: flex;
-    gap: 8px;
-    align-items: center;
-  }
-
-  /* SECTION HEADER */
-  .section-header {
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--text3);
-    margin-bottom: 0.75rem;
-    margin-top: 1.5rem;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .section-header::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--border);
-  }
-
-  /* TODAY PANEL */
-  .today-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .block-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-  }
-
-  .block-card-header {
-    padding: 0.75rem 1rem;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .block-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .block-card-header .block-title {
-    font-family: var(--font-display);
-    font-size: 0.8rem;
-    font-weight: 700;
-  }
-
-  .block-card-header .block-time {
-    margin-left: auto;
-    font-size: 0.65rem;
-    color: var(--text3);
-  }
-
-  .block-tasks { padding: 0.75rem 1rem; }
-
-  .task-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    padding: 0.45rem 0;
-    border-bottom: 1px solid var(--border);
-    cursor: pointer;
-  }
-
-  .task-item:last-child { border-bottom: none; }
-
-  .task-check {
-    width: 16px;
-    height: 16px;
-    border: 1px solid var(--border2);
-    border-radius: 3px;
-    flex-shrink: 0;
-    margin-top: 1px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s;
-  }
-
-  .task-item.done .task-check {
-    background: var(--accent);
-    border-color: var(--accent);
-  }
-
-  .task-item.done .task-check::after {
-    content: '✓';
-    font-size: 10px;
-    color: #000;
-    font-weight: 700;
-  }
-
-  .task-text {
-    font-size: 0.72rem;
-    color: var(--text2);
-    line-height: 1.5;
-  }
-
-  .task-item.done .task-text {
-    color: var(--text3);
-    text-decoration: line-through;
-  }
-
-  /* PLAN VIEW */
-  .phase-block {
-    margin-bottom: 2rem;
-  }
-
-  .phase-label {
-    font-family: var(--font-display);
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 4px;
-    display: inline-block;
-    margin-bottom: 0.75rem;
-    letter-spacing: 0.04em;
-  }
-
-  .phase-p1 { background: #1a1a3a; color: var(--purple); }
-  .phase-p2 { background: #0d2a1a; color: var(--accent); }
-  .phase-p3 { background: #2a1a0a; color: var(--amber); }
-
-  .weeks-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 0.75rem;
-  }
-
-  .week-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    overflow: hidden;
-  }
-
-  .week-card-header {
-    padding: 0.6rem 1rem;
-    border-bottom: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .week-num {
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--text3);
-  }
-
-  .week-title {
-    font-family: var(--font-display);
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-top: 2px;
-  }
-
-  .week-pct {
-    font-size: 0.72rem;
-    color: var(--accent);
-  }
-
-  .week-items { padding: 0.75rem 1rem; }
-
-  .week-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    padding: 0.35rem 0;
-    border-bottom: 1px solid var(--border);
-    cursor: pointer;
-    font-size: 0.7rem;
-    color: var(--text2);
-    line-height: 1.5;
-  }
-
-  .week-item:last-child { border-bottom: none; }
-
-  .week-check {
-    width: 14px;
-    height: 14px;
-    border: 1px solid var(--border2);
-    border-radius: 2px;
-    flex-shrink: 0;
-    margin-top: 2px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s;
-  }
-
-  .week-item.done .week-check {
-    background: var(--accent);
-    border-color: var(--accent);
-  }
-
-  .week-item.done .week-check::after {
-    content: '✓';
-    font-size: 9px;
-    color: #000;
-    font-weight: 700;
-  }
-
-  .week-item.done span { color: var(--text3); text-decoration: line-through; }
-
-  .milestone-bar {
-    border-left: 3px solid;
-    padding: 8px 12px;
-    border-radius: 0 4px 4px 0;
-    font-size: 0.7rem;
-    margin-top: 0.75rem;
-    line-height: 1.5;
-  }
-
-  .m-purple { border-color: var(--purple); background: #1a1a3a; color: #c4b5fd; }
-  .m-green  { border-color: var(--accent); background: #0d2a1a; color: #86efac; }
-  .m-amber  { border-color: var(--amber); background: #2a1a0a; color: #fcd34d; }
-
-  /* APPLICATIONS TAB */
-  .app-form {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    padding: 1rem 1.25rem;
-    margin-bottom: 1.5rem;
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr auto;
-    gap: 0.6rem;
-    align-end: center;
-  }
-
-  .app-form input, .app-form select {
-    background: var(--surface3);
-    border: 1px solid var(--border2);
-    border-radius: 4px;
-    color: var(--text);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    padding: 0.5rem 0.75rem;
-    outline: none;
-    transition: border 0.15s;
-  }
-
-  .app-form input:focus, .app-form select:focus {
-    border-color: var(--accent);
-  }
-
-  .app-form input::placeholder { color: var(--text3); }
-
-  .btn {
-    background: var(--accent);
-    color: #000;
-    border: none;
-    border-radius: 4px;
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 0.5rem 1rem;
-    cursor: pointer;
-    transition: opacity 0.15s;
-    letter-spacing: 0.04em;
-  }
-
-  .btn:hover { opacity: 0.85; }
-  .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.65rem; }
-  .btn-danger { background: var(--red); }
-
-  .app-table {
+  input[type="text"], input[type="number"], input[type="url"], select, textarea {
     width: 100%;
-    border-collapse: collapse;
-    font-size: 0.72rem;
-  }
-
-  .app-table th {
-    text-align: left;
-    padding: 0.5rem 0.75rem;
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text3);
-    border-bottom: 1px solid var(--border);
-  }
-
-  .app-table td {
-    padding: 0.6rem 0.75rem;
-    border-bottom: 1px solid var(--border);
-    color: var(--text2);
-    vertical-align: middle;
-  }
-
-  .app-table tr:last-child td { border-bottom: none; }
-
-  .status-badge {
-    font-size: 0.62rem;
-    padding: 2px 8px;
-    border-radius: 3px;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-  }
-
-  .s-applied   { background: #1a1a3a; color: var(--purple); }
-  .s-screening { background: #0d2a1a; color: var(--accent); }
-  .s-interview { background: #1a1a00; color: #ffd700; }
-  .s-offer     { background: #001a0d; color: #00ff88; }
-  .s-rejected  { background: #1a0808; color: var(--red); }
-  .s-ghosted   { background: #1a1a1a; color: var(--text3); }
-
-  /* NOTES TAB */
-  .notes-area {
-    width: 100%;
-    min-height: 400px;
-    background: var(--surface);
+    background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: 8px;
     color: var(--text);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    padding: 1rem;
-    resize: vertical;
-    outline: none;
-    line-height: 1.8;
-  }
-
-  .notes-area:focus { border-color: var(--accent); }
-
-  /* HIDDEN */
-  .tab-content { display: none; }
-  .tab-content.active { display: block; }
-
-  /* HEAT GRID (streak) */
-  .heat-grid {
-    display: flex;
-    gap: 3px;
-    flex-wrap: wrap;
-    margin-bottom: 0.5rem;
-  }
-
-  .heat-cell {
-    width: 14px;
-    height: 14px;
-    border-radius: 2px;
-    background: var(--surface3);
-    cursor: pointer;
-    transition: all 0.1s;
-  }
-
-  .heat-cell.active { background: var(--accent); opacity: 0.9; }
-  .heat-cell.today { outline: 1px solid var(--accent); }
-
-  /* DONT DO */
-  .dont-list { display: flex; flex-direction: column; gap: 0.5rem; }
-
-  .dont-item {
-    display: flex;
-    gap: 10px;
-    padding: 0.6rem 0.75rem;
-    background: var(--surface);
-    border: 1px solid var(--border);
+    padding: 7px 10px;
     border-radius: 6px;
-    font-size: 0.72rem;
-    align-items: flex-start;
+    font-size: 0.85rem;
+    font-family: var(--font-sans);
   }
 
-  .dont-tag {
-    font-size: 0.6rem;
-    font-weight: 700;
-    padding: 2px 7px;
-    border-radius: 3px;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    flex-shrink: 0;
-  }
+  textarea { min-height: 68px; resize: vertical; }
 
-  .tag-skip { background: #1a0808; color: var(--red); }
-  .tag-defer { background: #0d2a1a; color: var(--accent); }
+  /* Tables */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-muted); font-weight: 600; font-size: 0.78rem; text-transform: uppercase; background: var(--bg); }
+  tr:hover td { background: rgba(255,255,255,0.02); }
 
-  .dont-text { color: var(--text2); line-height: 1.5; }
-
-  /* RESPONSIVE */
-  @media (max-width: 600px) {
-    .header { padding: 1rem; }
-    .main { padding: 1rem; }
-    .tabs { padding: 0 1rem; }
-    .app-form { grid-template-columns: 1fr 1fr; }
-    .app-form input:nth-child(3), .app-form select { grid-column: span 2; }
-    .day-counter .day-num { font-size: 1.4rem; }
-  }
-
-  /* MODAL */
-  .modal-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.8);
-    z-index: 999;
+  /* DSA Chips */
+  .dsa-chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .dsa-chip {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-  }
-
-  .modal-overlay.open { display: flex; }
-
-  .modal {
-    background: var(--surface);
-    border: 1px solid var(--border2);
-    border-radius: 10px;
-    padding: 1.5rem;
-    max-width: 420px;
-    width: 90%;
-  }
-
-  .modal h3 {
-    font-family: var(--font-display);
-    font-size: 1rem;
-    font-weight: 800;
-    margin-bottom: 1rem;
-    color: var(--accent);
-  }
-
-  .modal-field { margin-bottom: 0.75rem; }
-  .modal-field label { font-size: 0.65rem; color: var(--text3); display: block; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
-  .modal-field input, .modal-field select, .modal-field textarea {
-    width: 100%;
-    background: var(--surface3);
-    border: 1px solid var(--border2);
-    border-radius: 4px;
-    color: var(--text);
+    gap: 6px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 0.8rem;
     font-family: var(--font-mono);
-    font-size: 0.72rem;
-    padding: 0.5rem 0.75rem;
-    outline: none;
+    border: 1px solid var(--border);
+    background: var(--bg);
+    cursor: pointer;
+    user-select: none;
+  }
+  .dsa-chip.status-green { background: var(--green-dim); border-color: var(--green); color: var(--green); }
+  .dsa-chip.status-yellow { background: var(--yellow-dim); border-color: var(--yellow); color: var(--yellow); }
+  .dsa-chip.status-red { background: var(--red-dim); border-color: var(--red); color: var(--red); }
+
+  /* Timer Widget */
+  .timer-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 8px 14px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+  .timer-display {
+    font-family: var(--font-mono);
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--accent);
+    min-width: 72px;
   }
 
-  .modal-field textarea { min-height: 80px; resize: vertical; }
-  .modal-actions { display: flex; gap: 0.5rem; margin-top: 1rem; justify-content: flex-end; }
-  .btn-ghost { background: transparent; border: 1px solid var(--border2); color: var(--text2); }
-  .btn-ghost:hover { background: var(--surface2); opacity: 1; }
+  /* Question Bank Accordion */
+  .q-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 8px;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .q-header {
+    padding: 10px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+  .q-header:hover { background: var(--surface-hover); }
+  .q-body {
+    padding: 10px 14px;
+    border-top: 1px solid var(--border);
+    font-size: 0.88rem;
+    color: #c9d1d9;
+    display: none;
+    background: #0b0e14;
+  }
+  .q-item.open .q-body { display: block; }
 
-  .empty-state {
-    text-align: center;
-    padding: 3rem 1rem;
-    color: var(--text3);
-    font-size: 0.75rem;
+  .filter-bar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .filter-bar input { max-width: 280px; }
+  .filter-bar select { max-width: 200px; }
+
+  .checklist-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+  }
+  .checklist-row:last-child { border-bottom: none; }
+  .checklist-row input[type="checkbox"] { margin-top: 3px; accent-color: var(--green); width: 16px; height: 16px; }
+  .checklist-row.checked span { text-decoration: line-through; color: var(--text-muted); }
+
+  code {
+    font-family: var(--font-mono);
+    background: rgba(110,118,129,0.2);
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.82em;
   }
 
-  .empty-state .empty-icon { font-size: 2rem; margin-bottom: 0.5rem; opacity: 0.3; }
+  @media (max-width: 640px) {
+    header { padding: 12px 16px; }
+    main, nav.tabs { padding: 0 16px; }
+    .grid-2 { grid-template-columns: 1fr; }
+  }
 </style>
 </head>
 <body>
 
-<div class="header">
-  <div class="header-left">
-    <h1>60-DAY GRIND</h1>
-    <p>Abrar Khan · Backend → Hired</p>
-  </div>
-  <div class="header-right">
-    <div class="day-counter">
-      <div class="day-num" id="dayNum">1</div>
-      <div class="day-label">of 60 days</div>
+<header>
+  <div class="header-top">
+    <div class="title-block">
+      <h1>
+        30-Day Java Backend Sprint
+        <span class="badge badge-blue">1 Dec – 30 Dec 2026</span>
+        <span class="badge badge-purple">@abrar</span>
+      </h1>
+      <div class="subtitle">Java 21/25 · Spring Boot 4.x · Ledgerline Project · 115 DSA · 72 Q&A · Daily Execution OS</div>
+    </div>
+    <div class="controls">
+      <button onclick="exportData()">Export JSON</button>
+      <button onclick="document.getElementById('importFile').click()">Import JSON</button>
+      <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
+      <button class="danger" onclick="resetAll()">Reset</button>
     </div>
   </div>
-</div>
 
-<div class="tabs">
-  <button class="tab active" onclick="switchTab('today')">Today</button>
-  <button class="tab" onclick="switchTab('plan')">Full Plan</button>
-  <button class="tab" onclick="switchTab('applications')">Applications</button>
-  <button class="tab" onclick="switchTab('streak')">Streak</button>
-  <button class="tab" onclick="switchTab('notes')">Notes</button>
-</div>
+  <div class="stats-bar" id="statsBar"></div>
+</header>
 
-<div class="main">
+<nav class="tabs" id="navTabs">
+  <button class="tab-btn active" data-tab="daily">1. Daily Sprint (Days 1–30)</button>
+  <button class="tab-btn" data-tab="ledgerline">2. Ledgerline Project (M1–M12)</button>
+  <button class="tab-btn" data-tab="dsa">3. 115 DSA & Spaced Redos</button>
+  <button class="tab-btn" data-tab="qbank">4. 72 Interview Questions</button>
+  <button class="tab-btn" data-tab="design">5. System Design & Behavioral</button>
+  <button class="tab-btn" data-tab="accountability">6. Sheet Log, Mocks & OS</button>
+</nav>
 
-  <!-- TODAY TAB -->
-  <div id="tab-today" class="tab-content active">
+<main>
+  <!-- TAB 1: DAILY SPRINT -->
+  <section id="tab-daily" class="tab-panel active">
+    <div class="timer-bar">
+      <span style="font-size:0.82rem;color:var(--text-muted);font-weight:600;">SPRINT TIMER:</span>
+      <span class="timer-display" id="timerDisplay">25:00</span>
+      <button class="primary" onclick="startTimer()">Start</button>
+      <button onclick="pauseTimer()">Pause</button>
+      <button onclick="setTimer(12)">12m Easy</button>
+      <button onclick="setTimer(25)">25m Med</button>
+      <button onclick="setTimer(40)">40m Hard</button>
+      <button onclick="setTimer(50)">50m Focus</button>
+      <button onclick="setTimer(90)">90m LLD</button>
+    </div>
 
-    <div class="stats-row">
-      <div class="stat-card stat-green">
-        <div class="stat-val" id="statDay">1</div>
-        <div class="stat-lbl">Current day</div>
-      </div>
-      <div class="stat-card stat-amber">
-        <div class="stat-val" id="statDaysLeft">59</div>
-        <div class="stat-lbl">Days left</div>
-      </div>
-      <div class="stat-card stat-blue">
-        <div class="stat-val" id="statApps">0</div>
-        <div class="stat-lbl">Applications</div>
-      </div>
-      <div class="stat-card stat-purple">
-        <div class="stat-val" id="statLeet">314</div>
-        <div class="stat-lbl">LeetCode solved</div>
-      </div>
-      <div class="stat-card stat-teal">
-        <div class="stat-val" id="statStreak">0</div>
-        <div class="stat-lbl">Day streak</div>
+    <div class="day-selector" id="daySelector"></div>
+    <div id="dayDetailContainer"></div>
+  </section>
+
+  <!-- TAB 2: LEDGERLINE -->
+  <section id="tab-ledgerline" class="tab-panel">
+    <div class="card">
+      <h2>
+        <span>Portfolio Project: Ledgerline (Wallet & Double-Entry Ledger API)</span>
+        <span class="badge badge-green">Days 5–17 · Spring Boot 4.x + Postgres + Kafka + Redis</span>
+      </h2>
+      <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:12px;">
+        If you slip, cut webhook management first. Keep transfers, tests, idempotency and deployment. Top-ups move money from a system funding account (exempt from balance ≥ 0 check) so every transfer's entries sum to zero.
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Done</th>
+              <th>Day</th>
+              <th>Milestone</th>
+              <th>Done When</th>
+            </tr>
+          </thead>
+          <tbody id="milestoneTableBody"></tbody>
+        </table>
       </div>
     </div>
 
-    <div class="progress-wrap">
-      <div class="progress-header">
-        <span>Overall progress</span>
-        <strong id="progressPct">0%</strong>
-      </div>
-      <div class="progress-track">
-        <div class="progress-fill" id="progressFill" style="width:0%"></div>
-      </div>
-    </div>
-
-    <div class="surgery-banner">
-      ⚑ Surgery in July — goal is offer or final-round interview before Day 60. Every day counts.
-    </div>
-
-    <div class="section-header">Morning · 2h — DSA</div>
-    <div class="today-grid">
-      <div class="block-card">
-        <div class="block-card-header">
-          <div class="block-dot" style="background:var(--purple)"></div>
-          <span class="block-title" style="color:var(--purple)">Morning Block</span>
-          <span class="block-time">2 hours</span>
-        </div>
-        <div class="block-tasks" id="morning-tasks">
-          <div class="task-item" onclick="toggleTask(this)" data-id="m1">
-            <div class="task-check"></div>
-            <div class="task-text">Solve 1 medium LeetCode problem in Java/Kotlin</div>
-          </div>
-          <div class="task-item" onclick="toggleTask(this)" data-id="m2">
-            <div class="task-check"></div>
-            <div class="task-text">Review yesterday's wrong solution (if any)</div>
-          </div>
-          <div class="task-item" onclick="toggleTask(this)" data-id="m3">
-            <div class="task-check"></div>
-            <div class="task-text">Update LeetCode count below ↓</div>
-          </div>
+    <div class="grid-2">
+      <div class="card">
+        <h2>Database Schema (9 Tables)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Table</th><th>Key Columns</th><th>Constraint / Index</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>users</code></td><td>id (UUID v7), email, password_hash, role</td><td>unique email</td></tr>
+              <tr><td><code>accounts</code></td><td>id, user_id, currency, balance_minor, version</td><td>check balance ≥ 0; index user_id</td></tr>
+              <tr><td><code>transfers</code></td><td>id, from_id, to_id, amount_minor, status, created_at</td><td>check amount > 0</td></tr>
+              <tr><td><code>ledger_entries</code></td><td>id, transfer_id, account_id, delta_minor, created_at</td><td>index (account_id, created_at, id)</td></tr>
+              <tr><td><code>idempotency_keys</code></td><td>user_id, key, request_hash, response</td><td>primary key (user_id, key)</td></tr>
+              <tr><td><code>refresh_tokens</code></td><td>id, user_id, token_hash, expires_at, revoked_at</td><td>unique token_hash</td></tr>
+              <tr><td><code>outbox_events</code></td><td>id, aggregate_id, type, payload, published_at</td><td>partial index where unpublished</td></tr>
+              <tr><td><code>webhooks</code></td><td>id, user_id, url, secret</td><td>index user_id</td></tr>
+              <tr><td><code>webhook_deliveries</code></td><td>id, webhook_id, event_id, attempts, status</td><td>unique (webhook_id, event_id)</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
 
-      <div class="block-card">
-        <div class="block-card-header">
-          <div class="block-dot" style="background:var(--accent)"></div>
-          <span class="block-title" style="color:var(--accent)">Afternoon Block</span>
-          <span class="block-time">2.5 hours</span>
+      <div class="card">
+        <h2>API Endpoints (<code>/api/v1</code>) & README Checklist</h2>
+        <div class="table-wrap" style="margin-bottom:16px;">
+          <table>
+            <thead><tr><th>Method & Path</th><th>Purpose</th></tr></thead>
+            <tbody>
+              <tr><td><code>POST /auth/signup, /login, /refresh, /logout</code></td><td>Identity & token rotation</td></tr>
+              <tr><td><code>POST /accounts; GET /accounts; GET /accounts/{id}</code></td><td>Account management</td></tr>
+              <tr><td><code>POST /accounts/{id}/topups</code></td><td>Simulated funding (idempotent)</td></tr>
+              <tr><td><code>POST /transfers; GET /transfers/{id}</code></td><td>Double-entry transfer (idempotent)</td></tr>
+              <tr><td><code>GET /accounts/{id}/entries?cursor=</code></td><td>Statement (keyset pagination)</td></tr>
+              <tr><td><code>POST /webhooks; GET /webhooks; DELETE /webhooks/{id}</code></td><td>Subscriptions</td></tr>
+              <tr><td><code>GET /webhooks/{id}/deliveries</code></td><td>Delivery status</td></tr>
+              <tr><td><code>GET /actuator/health</code></td><td>Health check</td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="block-tasks" id="afternoon-tasks">
-          <div class="task-item" onclick="toggleTask(this)" data-id="a1">
-            <div class="task-check"></div>
-            <div class="task-text">Coding Shuttle: system design topic (1 focused topic)</div>
-          </div>
-          <div class="task-item" onclick="toggleTask(this)" data-id="a2">
-            <div class="task-check"></div>
-            <div class="task-text">KodeKloud: current module (Linux / Docker / K8s / AWS)</div>
-          </div>
-          <div class="task-item" onclick="toggleTask(this)" data-id="a3">
-            <div class="task-check"></div>
-            <div class="task-text">Write 3 bullet points of what you learned today</div>
-          </div>
-        </div>
-      </div>
 
-      <div class="block-card">
-        <div class="block-card-header">
-          <div class="block-dot" style="background:var(--amber)"></div>
-          <span class="block-title" style="color:var(--amber)">Evening Block</span>
-          <span class="block-time">1.5 hours</span>
-        </div>
-        <div class="block-tasks" id="evening-tasks">
-          <div class="task-item" onclick="toggleTask(this)" data-id="e1">
-            <div class="task-check"></div>
-            <div class="task-text">Apply to 2 remote backend roles (Wellfound / LinkedIn / Naukri)</div>
-          </div>
-          <div class="task-item" onclick="toggleTask(this)" data-id="e2">
-            <div class="task-check"></div>
-            <div class="task-text">Follow up on any pending applications</div>
-          </div>
-          <div class="task-item" onclick="toggleTask(this)" data-id="e3">
-            <div class="task-check"></div>
-            <div class="task-text">System design reading OR mock interview practice</div>
-          </div>
+        <h3>README & Free Deployment Checklist</h3>
+        <div id="readmeChecklist"></div>
+        <div class="meta-box" style="margin-top:12px;">
+          <strong>Hosting Limits:</strong> Render Web Service (sleeps 15m idle, 750h/mo) · Render Key Value (in-memory only) · Neon Postgres (1GB, 100 CU-h; skip Render Postgres 30d expiry) · Kafka: local Docker Compose; in-process outbox profile on hosted demo. Load 1M rows locally only.
         </div>
       </div>
     </div>
+  </section>
 
-    <div class="section-header">Quick update</div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.75rem;margin-bottom:1.5rem;">
-      <div class="block-card" style="padding:1rem;">
-        <div style="font-size:0.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">LeetCode total solved</div>
-        <div style="display:flex;gap:8px;align-items:center;">
-          <input type="number" id="leetInput" min="314" style="background:var(--surface3);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-family:var(--font-mono);font-size:0.85rem;padding:6px 10px;width:90px;outline:none;" placeholder="314">
-          <button class="btn btn-sm" onclick="saveLeet()">Save</button>
+  <!-- TAB 3: DSA -->
+  <section id="tab-dsa" class="tab-panel">
+    <div class="card">
+      <h2>
+        <span>115 Curated LeetCode Problems (Click to cycle: Unsolved → Green → Yellow → Red)</span>
+        <span class="badge badge-yellow">Red/Yellow = Redo Blank on +2, +7, +14 Days</span>
+      </h2>
+      <div class="filter-bar">
+        <input type="text" id="dsaSearch" placeholder="Search ID or problem name..." oninput="renderDsa()">
+        <select id="dsaPatternFilter" onchange="renderDsa()">
+          <option value="ALL">All Patterns (14)</option>
+        </select>
+        <select id="dsaStatusFilter" onchange="renderDsa()">
+          <option value="ALL">All Statuses</option>
+          <option value="unsolved">Unsolved</option>
+          <option value="green">Green (Clean Unaided)</option>
+          <option value="yellow">Yellow (Slow / 1 Hint)</option>
+          <option value="red">Red (Failed / Needs Redo)</option>
+          <option value="redo">Needs Redo (Yellow + Red)</option>
+        </select>
+      </div>
+      <div id="dsaPatternsContainer"></div>
+    </div>
+
+    <div class="card">
+      <h2>When Stuck in an Interview Protocol</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Minute</th><th>Do</th><th>Say Aloud</th></tr></thead>
+          <tbody>
+            <tr><td><code>0–4</code></td><td>Clarify and give an example</td><td>"Can values repeat or be negative? What is the input size?"</td></tr>
+            <tr><td><code>4–8</code></td><td>Brute force and cost</td><td>"The direct approach is O(n²). I'll look for repeated work."</td></tr>
+            <tr><td><code>8–15</code></td><td>Try patterns: sort, hash, two pointers, heap, graph, DP</td><td>"If the array were sorted, I could…"</td></tr>
+            <tr><td><code>Stuck</code></td><td>Solve a tiny case by hand, then ask</td><td>"I'm stuck on tracking X. Could I check one direction with you?"</td></tr>
+            <tr><td><code>Coding</code></td><td>Narrate invariants</td><td>"This window always holds distinct characters."</td></tr>
+            <tr><td><code>End</code></td><td>Dry run, edges, complexity</td><td>"Let me test empty and single-element input."</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: 72 QUESTIONS -->
+  <section id="tab-qbank" class="tab-panel">
+    <div class="card">
+      <h2>
+        <span>72 Interview Question Bank (Speak aloud &lt; 90s + 1 production example)</span>
+        <span class="badge badge-blue" id="qCountBadge">0 / 72 Rehearsed</span>
+      </h2>
+      <div class="filter-bar">
+        <input type="text" id="qSearch" placeholder="Filter questions or keywords..." oninput="renderQuestions()">
+        <select id="qCatFilter" onchange="renderQuestions()">
+          <option value="ALL">All Categories</option>
+          <option value="Core Java">Core Java (1–13)</option>
+          <option value="Concurrency">Concurrency (14–24)</option>
+          <option value="JVM">JVM (25–31)</option>
+          <option value="Spring Boot">Spring Boot (32–42)</option>
+          <option value="JPA and Hibernate">JPA and Hibernate (43–50)</option>
+          <option value="SQL and databases">SQL and databases (51–58)</option>
+          <option value="REST and API design">REST and API design (59–64)</option>
+          <option value="System design basics">System design basics (65–72)</option>
+        </select>
+        <select id="qStatusFilter" onchange="renderQuestions()">
+          <option value="ALL">All</option>
+          <option value="UNCHECKED">Unrehearsed</option>
+          <option value="CHECKED">Rehearsed</option>
+        </select>
+        <button onclick="pickRandomQuestion()">Random Drill</button>
+      </div>
+      <div id="randomQBox" class="meta-box check-box" style="display:none;margin-bottom:14px;"></div>
+      <div id="questionsContainer"></div>
+    </div>
+  </section>
+
+  <!-- TAB 5: DESIGN & BEHAVIORAL -->
+  <section id="tab-design" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>40-Minute System Design Answer Template</h2>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Minutes</th><th>Step</th><th>Output</th></tr></thead>
+            <tbody>
+              <tr><td><code>0–5</code></td><td>Requirements</td><td>3 functional, 3 non-functional, out of scope</td></tr>
+              <tr><td><code>5–9</code></td><td>Estimates</td><td>Requests/sec, storage, read/write ratio</td></tr>
+              <tr><td><code>9–14</code></td><td>API & Data</td><td>Endpoints, tables, keys</td></tr>
+              <tr><td><code>14–22</code></td><td>High-Level Design</td><td>Boxes and one request walked end to end</td></tr>
+              <tr><td><code>22–34</code></td><td>Deep Dive</td><td>Two hard parts with alternatives</td></tr>
+              <tr><td><code>34–40</code></td><td>Failure & Scale</td><td>Bottlenecks, monitoring, what you would change</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Five Core Design Problems</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Problem</th><th>Key Talking Points</th></tr></thead>
+            <tbody>
+              <tr><td><strong>URL Shortener</strong></td><td>Base62 ID vs random code; read-heavy cache; 301 vs 302 analytics; expiry; sharding by code</td></tr>
+              <tr><td><strong>Rate Limiter</strong></td><td>Fixed window, sliding window, token bucket; atomic Redis Lua script; fail open vs closed; hot keys (compare with quota fixed-window renewal)</td></tr>
+              <tr><td><strong>Notification Service</strong></td><td>Queue per channel; preferences; dedup; backoff & dead letters; provider failover</td></tr>
+              <tr><td><strong>Chat</strong></td><td>WebSocket connections; cross-node fan-out; per-conversation order; offline delivery; presence (use Socket.IO clustering + Redis adapter story)</td></tr>
+              <tr><td><strong>Payment & Wallet</strong></td><td>Double-entry ledger; idempotency; state machine; webhooks; reconciliation; no blind retry after timeout</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
-      <div class="block-card" style="padding:1rem;">
-        <div style="font-size:0.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">Today's note / blocker</div>
-        <div style="display:flex;gap:8px;align-items:flex-start;">
-          <input type="text" id="todayNote" style="background:var(--surface3);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-family:var(--font-mono);font-size:0.72rem;padding:6px 10px;flex:1;outline:none;" placeholder="What's on your mind...">
-          <button class="btn btn-sm" onclick="saveTodayNote()">Save</button>
-        </div>
+
+      <div class="card">
+        <h2>Six STAR Behavioral Stories (Aim: 2 Mins)</h2>
+        <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:10px;">Structure: Situation (15%), Task (10%), Action (55%, say "I"), Result & lesson (20%).</p>
+        <div id="starStoriesContainer"></div>
       </div>
     </div>
 
-    <div class="section-header">What NOT to do</div>
-    <div class="dont-list">
-      <div class="dont-item"><span class="dont-tag tag-skip">skip</span><span class="dont-text">Learning new languages/frameworks from scratch — you have Kotlin/Java/Spring, use them</span></div>
-      <div class="dont-item"><span class="dont-tag tag-skip">skip</span><span class="dont-text">Cloud certification prep — AWS free tier + KodeKloud basics is enough for interviews right now</span></div>
-      <div class="dont-item"><span class="dont-tag tag-skip">skip</span><span class="dont-text">LeetCode hards daily — you have 39 already, mediums win screening rounds</span></div>
-      <div class="dont-item"><span class="dont-tag tag-defer">defer</span><span class="dont-text">SSC prep — revisit only if zero traction after genuine effort in IT</span></div>
-      <div class="dont-item"><span class="dont-tag tag-defer">defer</span><span class="dont-text">Building new projects — polish what you have, recruiters want depth not breadth</span></div>
-    </div>
-
-  </div>
-
-  <!-- PLAN TAB -->
-  <div id="tab-plan" class="tab-content">
-
-    <div class="phase-block">
-      <span class="phase-label phase-p1">Phase 1 — Weeks 1–2 · Foundation reset</span>
-      <div class="weeks-grid">
-        <div class="week-card">
-          <div class="week-card-header">
-            <div>
-              <div class="week-num">Week 1</div>
-              <div class="week-title">LinkedIn + DSA restart</div>
-            </div>
-            <span class="week-pct" id="w1pct">0%</span>
-          </div>
-          <div class="week-items" id="week1">
-            <div class="week-item" onclick="toggleWeekTask(this,'w1_1')"><div class="week-check"></div><span>Write Zeazonz LinkedIn description — do this TODAY</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w1_2')"><div class="week-check"></div><span>Add all projects to LinkedIn with live links (NutriTrack, PayTrack, ChatApp)</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w1_3')"><div class="week-check"></div><span>Add skills to LinkedIn: Kafka, Redis, Socket.IO, AWS, Docker, PostgreSQL, JWT</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w1_4')"><div class="week-check"></div><span>Set Open to Work (recruiters only, not public)</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w1_5')"><div class="week-check"></div><span>LeetCode: arrays, hashmaps, sliding window — 7 mediums this week</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w1_6')"><div class="week-check"></div><span>KodeKloud: Linux fundamentals module — complete it this week</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w1_7')"><div class="week-check"></div><span>Apply to 5 remote backend roles on Wellfound (Kotlin / Java / Spring Boot)</span></div>
-          </div>
+    <div class="card">
+      <h2>Daily Job Search Routine (30–45 Mins) & Outreach Templates</h2>
+      <div class="grid-2">
+        <div>
+          <table>
+            <thead><tr><th>Activity</th><th>Daily Target</th></tr></thead>
+            <tbody>
+              <tr><td>Tailored applications (Naukri, LinkedIn, Wellfound, company pages)</td><td><strong>5–8</strong></td></tr>
+              <tr><td>Referral requests</td><td><strong>3</strong></td></tr>
+              <tr><td>Recruiter or founder messages</td><td><strong>2</strong></td></tr>
+              <tr><td>Follow-ups after 4–5 working days</td><td><strong>All due</strong></td></tr>
+              <tr><td>Refresh Naukri profile</td><td><strong>Once</strong></td></tr>
+            </tbody>
+          </table>
         </div>
-        <div class="week-card">
-          <div class="week-card-header">
-            <div>
-              <div class="week-num">Week 2</div>
-              <div class="week-title">System design intro + apply</div>
-            </div>
-            <span class="week-pct" id="w2pct">0%</span>
+        <div style="font-size:0.84rem;display:flex;flex-direction:column;gap:8px;">
+          <div class="meta-box">
+            <strong>Referral:</strong> "Hi [name], I'm a backend developer with production Spring Boot and Kafka experience. [Company] has [role, link]. Here's one relevant project: [link]. If it looks like a fit, would you be comfortable referring me? No problem if not."
           </div>
-          <div class="week-items" id="week2">
-            <div class="week-item" onclick="toggleWeekTask(this,'w2_1')"><div class="week-check"></div><span>Coding Shuttle: system design basics — scalability, load balancing, caching</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w2_2')"><div class="week-check"></div><span>LeetCode: trees, binary search — 7 mediums this week</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w2_3')"><div class="week-check"></div><span>KodeKloud: Docker fundamentals — containerise your own Spring Boot app</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w2_4')"><div class="week-check"></div><span>Apply to 10 more remote roles — LinkedIn + Naukri remote filter</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w2_5')"><div class="week-check"></div><span>Make selfhosted-cloud repo public with a proper README explaining your setup</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w2_6')"><div class="week-check"></div><span>Request Zeazonz ex-manager for LinkedIn recommendation</span></div>
+          <div class="meta-box">
+            <strong>Founder/Recruiter:</strong> "Hi [name], I saw you're hiring for [role]. I've built [specific work] in production and recently shipped [link]. Could I send my resume or have a 15-minute chat?"
+          </div>
+          <div class="meta-box check-box">
+            <strong>Tell me about yourself:</strong> "I'm a backend developer with about 6–7 months of production experience, mainly [your accurate stack]. I [strongest example and effect]. My role ended in a June 2026 restructuring; since then I've [work], including Ledgerline, which handles [hard problem]. I'm looking for a Java backend role where I can [fit with company]."
           </div>
         </div>
       </div>
-      <div class="milestone-bar m-purple">✦ Milestone week 2: LinkedIn complete · 15 applications sent · Docker basics done · LeetCode streak restarted</div>
     </div>
+  </section>
 
-    <div class="phase-block">
-      <span class="phase-label phase-p2">Phase 2 — Weeks 3–5 · Core skill depth</span>
-      <div class="weeks-grid">
-        <div class="week-card">
-          <div class="week-card-header">
-            <div>
-              <div class="week-num">Week 3</div>
-              <div class="week-title">System design — messaging systems</div>
-            </div>
-            <span class="week-pct" id="w3pct">0%</span>
-          </div>
-          <div class="week-items" id="week3">
-            <div class="week-item" onclick="toggleWeekTask(this,'w3_1')"><div class="week-check"></div><span>Coding Shuttle: design a chat system — connects directly to your Lineup work</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w3_2')"><div class="week-check"></div><span>Coding Shuttle: design a notification/push service — maps to your Kafka work</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w3_3')"><div class="week-check"></div><span>LeetCode: linked lists, stacks, queues — 7 mediums</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w3_4')"><div class="week-check"></div><span>KodeKloud: Kubernetes basics — pods, deployments, services, namespaces</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w3_5')"><div class="week-check"></div><span>Apply 10 more. Follow up on week 1–2 applications that got no response</span></div>
-          </div>
-        </div>
-        <div class="week-card">
-          <div class="week-card-header">
-            <div>
-              <div class="week-num">Week 4</div>
-              <div class="week-title">System design — databases + caching</div>
-            </div>
-            <span class="week-pct" id="w4pct">0%</span>
-          </div>
-          <div class="week-items" id="week4">
-            <div class="week-item" onclick="toggleWeekTask(this,'w4_1')"><div class="week-check"></div><span>Coding Shuttle: design rate limiter — you built the quota system, connect the dots</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w4_2')"><div class="week-check"></div><span>Coding Shuttle: design URL shortener + leaderboard (standard interview questions)</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w4_3')"><div class="week-check"></div><span>LeetCode: graphs, BFS/DFS — 7 mediums</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w4_4')"><div class="week-check"></div><span>KodeKloud: Kubernetes — rolling deployments, health checks, config maps</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w4_5')"><div class="week-check"></div><span>Write PayTrack README properly — architecture diagram, API docs, how to run</span></div>
-          </div>
-        </div>
-        <div class="week-card">
-          <div class="week-card-header">
-            <div>
-              <div class="week-num">Week 5</div>
-              <div class="week-title">Mock interviews + cloud basics</div>
-            </div>
-            <span class="week-pct" id="w5pct">0%</span>
-          </div>
-          <div class="week-items" id="week5">
-            <div class="week-item" onclick="toggleWeekTask(this,'w5_1')"><div class="week-check"></div><span>First mock system design interview — use Pramp or find a peer</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w5_2')"><div class="week-check"></div><span>LeetCode: dynamic programming refresh — 7 mediums (you have 50 DP, refresh patterns)</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w5_3')"><div class="week-check"></div><span>KodeKloud: AWS basics — EC2, S3, IAM, VPC (you used these, now know them properly)</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w5_4')"><div class="week-check"></div><span>Coding Shuttle: design a payment system or auth/session service</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w5_5')"><div class="week-check"></div><span>Apply 10 more. Should have 45+ applications total by end of this week</span></div>
-          </div>
-        </div>
-        <div class="week-card">
-          <div class="week-card-header">
-            <div>
-              <div class="week-num">Ongoing</div>
-              <div class="week-title">Application targets</div>
-            </div>
-          </div>
-          <div class="week-items">
-            <div class="week-item" style="cursor:default;"><div class="week-check" style="border-color:var(--accent2);background:transparent;"></div><span style="color:var(--accent2)">Wellfound — remote backend Java/Kotlin roles</span></div>
-            <div class="week-item" style="cursor:default;"><div class="week-check" style="border-color:var(--accent2);background:transparent;"></div><span style="color:var(--accent2)">LinkedIn — "backend developer" + "remote" + India filter</span></div>
-            <div class="week-item" style="cursor:default;"><div class="week-check" style="border-color:var(--accent2);background:transparent;"></div><span style="color:var(--accent2)">Naukri — Spring Boot + Kafka + remote filter</span></div>
-            <div class="week-item" style="cursor:default;"><div class="week-check" style="border-color:var(--accent2);background:transparent;"></div><span style="color:var(--accent2)">Target: Series A/B funded startups, fintech, SaaS products</span></div>
-            <div class="week-item" style="cursor:default;"><div class="week-check" style="border-color:var(--accent2);background:transparent;"></div><span style="color:var(--accent2)">Ask range: ₹8–12 LPA — say it confidently, don't undersell</span></div>
-          </div>
+  <!-- TAB 6: ACCOUNTABILITY & SHEET -->
+  <section id="tab-accountability" class="tab-panel">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Mock Interview Schedule & Rubric (1–5)</h2>
+        <table>
+          <thead><tr><th>Day</th><th>Mock Type</th><th>Pass Mark</th><th>Your Score</th></tr></thead>
+          <tbody id="mockTableBody"></tbody>
+        </table>
+        <div class="meta-box" style="margin-top:12px;font-size:0.82rem;">
+          <strong>5/5 Rubric:</strong> Clarification (edges confirmed first) · Correctness (tested unprompted) · Depth (why + 1 alternative) · Communication (narrates decisions) · Time (room to test) · Coachability (states what changed).
         </div>
       </div>
-      <div class="milestone-bar m-green">✦ Milestone week 5: 45+ applications sent · system design conversational · 2–3 interview pipelines · K8s basics done</div>
-    </div>
 
-    <div class="phase-block">
-      <span class="phase-label phase-p3">Phase 3 — Weeks 6–8 · Interview sprint</span>
-      <div class="weeks-grid">
-        <div class="week-card">
-          <div class="week-card-header">
-            <div>
-              <div class="week-num">Week 6–7</div>
-              <div class="week-title">Full interview prep mode</div>
-            </div>
-            <span class="week-pct" id="w6pct">0%</span>
-          </div>
-          <div class="week-items" id="week6">
-            <div class="week-item" onclick="toggleWeekTask(this,'w6_1')"><div class="week-check"></div><span>2 mock interviews per week — one coding, one system design</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w6_2')"><div class="week-check"></div><span>LeetCode: 2 hard problems per week max (not more — mediums still priority)</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w6_3')"><div class="week-check"></div><span>Prepare STAR stories: Kafka broadcast server, WhatsApp media pipeline, quota system</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w6_4')"><div class="week-check"></div><span>KodeKloud: CI/CD basics — GitHub Actions pipeline from push to deploy</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w6_5')"><div class="week-check"></div><span>Keep applying — 5 per week minimum even while in active interviews</span></div>
-          </div>
-        </div>
-        <div class="week-card">
-          <div class="week-card-header">
-            <div>
-              <div class="week-num">Week 8</div>
-              <div class="week-title">Pre-surgery close</div>
-            </div>
-            <span class="week-pct" id="w7pct">0%</span>
-          </div>
-          <div class="week-items" id="week7">
-            <div class="week-item" onclick="toggleWeekTask(this,'w7_1')"><div class="week-check"></div><span>Push hard on any active conversations — ask for timelines, follow up assertively</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w7_2')"><div class="week-check"></div><span>Tell promising companies: "I have a planned medical procedure in mid-July, can join [date]"</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w7_3')"><div class="week-check"></div><span>Aim to have offer or final round before July starts — this is the hard goal</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w7_4')"><div class="week-check"></div><span>If no offer: explore remote freelance/contract as bridge income during recovery</span></div>
-            <div class="week-item" onclick="toggleWeekTask(this,'w7_5')"><div class="week-check"></div><span>NutriTrack — add 2–3 features, reshare on LinkedIn for visibility and engagement</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="milestone-bar m-amber">✦ End of day 60: offer in hand or active final rounds. If not, contract/freelance lined up as bridge through recovery.</div>
-    </div>
-
-  </div>
-
-  <!-- APPLICATIONS TAB -->
-  <div id="tab-applications" class="tab-content">
-
-    <div class="app-form">
-      <input type="text" id="appCompany" placeholder="Company name">
-      <input type="text" id="appRole" placeholder="Role / JD link">
-      <select id="appStatus">
-        <option value="applied">Applied</option>
-        <option value="screening">Screening</option>
-        <option value="interview">Interview</option>
-        <option value="offer">Offer 🎉</option>
-        <option value="rejected">Rejected</option>
-        <option value="ghosted">Ghosted</option>
-      </select>
-      <button class="btn" onclick="addApplication()">+ Add</button>
-    </div>
-
-    <div id="appList"></div>
-
-  </div>
-
-  <!-- STREAK TAB -->
-  <div id="tab-streak" class="tab-content">
-
-    <div class="section-header">60-day activity grid</div>
-    <div class="heat-grid" id="heatGrid"></div>
-    <div style="font-size:0.65rem;color:var(--text3);margin-bottom:1.5rem;">Click any cell to mark that day as active</div>
-
-    <div class="section-header">Today's check-in</div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:0.75rem;margin-bottom:1.5rem;">
-      <div class="block-card" style="padding:1rem;">
-        <div style="font-size:0.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Did you do DSA today?</div>
-        <div style="display:flex;gap:8px;">
-          <button class="btn btn-sm" onclick="markHabit('dsa',true)" id="dsaYes">✓ Yes</button>
-          <button class="btn btn-sm btn-danger" onclick="markHabit('dsa',false)" id="dsaNo">✗ No</button>
-        </div>
-      </div>
-      <div class="block-card" style="padding:1rem;">
-        <div style="font-size:0.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Did you apply today?</div>
-        <div style="display:flex;gap:8px;">
-          <button class="btn btn-sm" onclick="markHabit('apply',true)" id="applyYes">✓ Yes</button>
-          <button class="btn btn-sm btn-danger" onclick="markHabit('apply',false)" id="applyNo">✗ No</button>
-        </div>
-      </div>
-      <div class="block-card" style="padding:1rem;">
-        <div style="font-size:0.65rem;color:var(--text3);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px;">Did you study today?</div>
-        <div style="display:flex;gap:8px;">
-          <button class="btn btn-sm" onclick="markHabit('study',true)" id="studyYes">✓ Yes</button>
-          <button class="btn btn-sm btn-danger" onclick="markHabit('study',false)" id="studyNo">✗ No</button>
+      <div class="card">
+        <h2>Daily Operating System & Rules</h2>
+        <table>
+          <thead><tr><th>Time</th><th>Block</th><th>Output</th></tr></thead>
+          <tbody>
+            <tr><td><code>08:30–08:45</code></td><td>Open tracker, list due redos</td><td>3 priorities</td></tr>
+            <tr><td><code>08:45–11:15</code></td><td>Learn</td><td>1 page of notes from memory</td></tr>
+            <tr><td><code>11:15–11:45</code></td><td>Applications & referrals</td><td>5–8 sent</td></tr>
+            <tr><td><code>13:00–15:30</code></td><td>Build or practise</td><td>Commit with a test</td></tr>
+            <tr><td><code>16:00–17:30</code></td><td>DSA, timed</td><td>Problems logged</td></tr>
+            <tr><td><code>17:30–18:00</code></td><td>Speak 5 bank Qs + 1 solution</td><td>Recording</td></tr>
+            <tr><td><code>18:00–18:15</code></td><td>Update tracker</td><td>Tomorrow's first task</td></tr>
+          </tbody>
+        </table>
+        <div class="meta-box check-box" style="margin-top:12px;font-size:0.82rem;">
+          <strong>Bad Day Minimum:</strong> 1 DSA + 30 mins main topic + 2 applications. Missed work does not stack; move only P0 items to Sunday review.
         </div>
       </div>
     </div>
 
-    <div class="section-header">Habit log</div>
-    <div id="habitLog" style="font-size:0.72rem;color:var(--text2);"></div>
-
-  </div>
-
-  <!-- NOTES TAB -->
-  <div id="tab-notes" class="tab-content">
-    <div class="section-header">Personal notes · saved automatically</div>
-    <textarea class="notes-area" id="notesArea" placeholder="Write anything here — learnings, blockers, wins, thoughts, links to resources...&#10;&#10;This auto-saves every few seconds."></textarea>
-    <div style="font-size:0.65rem;color:var(--text3);margin-top:6px;" id="notesSaved">Not saved yet</div>
-  </div>
-
-</div>
-
-<!-- Edit Application Modal -->
-<div class="modal-overlay" id="editModal">
-  <div class="modal">
-    <h3>Edit application</h3>
-    <div class="modal-field">
-      <label>Company</label>
-      <input type="text" id="editCompany">
+    <div class="card">
+      <h2>30-Day Accountability Log (Auto-synced from Daily Tab)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Date</th>
+              <th>Topic</th>
+              <th>Done</th>
+              <th>DSA (Plan/Unaided)</th>
+              <th>Redos (Due/Done)</th>
+              <th>Spoken</th>
+              <th>Apps / Ref / Rep</th>
+              <th>Mock</th>
+              <th>Sleep / Energy</th>
+              <th>Commit</th>
+              <th>Biggest Gap / Next Task</th>
+            </tr>
+          </thead>
+          <tbody id="sheetTableBody"></tbody>
+        </table>
+      </div>
     </div>
-    <div class="modal-field">
-      <label>Role / Link</label>
-      <input type="text" id="editRole">
-    </div>
-    <div class="modal-field">
-      <label>Status</label>
-      <select id="editStatus">
-        <option value="applied">Applied</option>
-        <option value="screening">Screening</option>
-        <option value="interview">Interview</option>
-        <option value="offer">Offer 🎉</option>
-        <option value="rejected">Rejected</option>
-        <option value="ghosted">Ghosted</option>
-      </select>
-    </div>
-    <div class="modal-field">
-      <label>Notes</label>
-      <textarea id="editNotes" placeholder="Interview date, contact, next steps..."></textarea>
-    </div>
-    <div class="modal-actions">
-      <button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
-      <button class="btn btn-danger btn-sm" onclick="deleteApp()" style="margin-right:auto;">Delete</button>
-      <button class="btn" onclick="saveEdit()">Save</button>
-    </div>
-  </div>
-</div>
+  </section>
+</main>
 
 <script>
-const START_DATE = localStorage.getItem('startDate') || (() => {
-  const d = new Date().toISOString().split('T')[0];
-  localStorage.setItem('startDate', d);
-  return d;
-})();
+const DAYS_DATA = [
+  { day: 1, date: "Tue 1 Dec", title: "Collections internals", checkpoint: false, lighter: false,
+    morning: "HashMap hashing, resize, treeification; ConcurrentHashMap; ArrayList vs LinkedList; TreeMap; fail-fast iterators",
+    afternoon: "Write a HashMap and an LRU cache in Java, with tests. Record a 3-minute \"tell me about yourself\"",
+    evening: "DSA 1, 217, 242", dsa: [1, 217, 242],
+    resources: "dev.java Collections; OpenJDK HashMap source; Defog Tech (YouTube)",
+    deliverable: "java-deep-dive repo, notes/collections.md, baseline recording",
+    check: "What happens on a collision? Why is ConcurrentHashMap not just a synchronized map?" },
+  { day: 2, date: "Wed 2 Dec", title: "Object contracts, generics, streams", checkpoint: false, lighter: false,
+    morning: "equals/hashCode, immutability, records, wildcards and erasure, exception design, stream laziness, collectors",
+    afternoon: "15 stream exercises (grouping, top-N, flatMap); break a HashSet with a mutable key",
+    evening: "DSA 49, 347, 238", dsa: [49, 347, 238],
+    resources: "dev.java Generics and Streams; Coding with John",
+    deliverable: "Exercises committed with tests",
+    check: "Explain PECS. When is a parallel stream harmful?" },
+  { day: 3, date: "Thu 3 Dec", title: "Concurrency", checkpoint: false, lighter: false,
+    morning: "Java memory model, happens-before, synchronized, volatile, atomics, locks, executors, CompletableFuture, virtual threads",
+    afternoon: "Bounded blocking queue; thread-safe counter three ways; force and fix a deadlock",
+    evening: "DSA 128, 560, 36", dsa: [128, 560, 36],
+    resources: "Defog Tech; Java Brains; dev.java Concurrency",
+    deliverable: "concurrency package and a thread dump of the deadlock",
+    check: "Why does volatile not fix count++? How do you size a thread pool?" },
+  { day: 4, date: "Fri 4 Dec", title: "JVM and memory", checkpoint: false, lighter: false,
+    morning: "Heap, stack, metaspace, class loading, JIT, G1 vs ZGC, memory leaks",
+    afternoon: "Cause an OutOfMemoryError; inspect the dump in VisualVM or Eclipse MAT",
+    evening: "DSA 53, 121, 41", dsa: [53, 121, 41],
+    resources: "Oracle HotSpot GC Tuning Guide (overview and G1); dev.java JVM",
+    deliverable: "One-page leak investigation note",
+    check: "What are GC roots? How can a Java program leak memory?" },
+  { day: 5, date: "Sat 5 Dec", title: "Spring internals and project design", checkpoint: false, lighter: false,
+    morning: "DI, bean lifecycle, scopes, auto-configuration, AOP proxies, @Transactional self-invocation",
+    afternoon: "Reproduce self-invocation; write the Ledgerline README, entity diagram and API list",
+    evening: "DSA 125, 167, 283", dsa: [125, 167, 283],
+    resources: "Spring Framework reference Core and Transactions; Dan Vega",
+    deliverable: "Design doc committed",
+    check: "JDK vs CGLIB proxy? Why did the self-call skip the transaction?" },
+  { day: 6, date: "Sun 6 Dec", title: "Skeleton, REST, first mock (lighter day)", checkpoint: false, lighter: true,
+    morning: "Status codes, idempotency, pagination, versioning, validation, Problem Details",
+    afternoon: "M1: project, Docker Compose Postgres, Flyway schema. One peer or AI coding mock",
+    evening: "DSA 15, 11, 75; weekly review", dsa: [15, 11, 75],
+    resources: "Spring Boot reference; MDN HTTP",
+    deliverable: "App boots, migrations run, mock scored",
+    check: "PUT vs PATCH? Which calls in your API are safe to retry?" },
+  { day: 7, date: "Mon 7 Dec", title: "API layer · checkpoint 1", checkpoint: true, lighter: false,
+    morning: "Controller advice, DTO mapping, layering (reuse your refactor experience)",
+    afternoon: "M2: user and account endpoints, validation, global errors, OpenAPI",
+    evening: "DSA 42, 3, 424; checkpoint", dsa: [42, 3, 424],
+    resources: "Spring MVC error handling docs; Amigoscode",
+    deliverable: "Endpoints with integration smoke tests",
+    check: "Why not return entities? Where should validation live?" },
+  { day: 8, date: "Tue 8 Dec", title: "JPA and Hibernate", checkpoint: false, lighter: false,
+    morning: "Persistence context, states, dirty checking, flush, lazy/eager, N+1, fetch join, entity graph",
+    afternoon: "M3: ledger entities; log SQL; create and fix an N+1",
+    evening: "DSA 567, 209, 438", dsa: [567, 209, 438],
+    resources: "Hibernate ORM User Guide (fetching); Thorben Janssen",
+    deliverable: "Before/after query counts in notes",
+    check: "What triggers a flush? Why is fetch join with pagination risky?" },
+  { day: 9, date: "Wed 9 Dec", title: "Transactions and money movement", checkpoint: false, lighter: false,
+    morning: "Propagation, rollback rules, optimistic vs pessimistic locks, deadlock ordering",
+    afternoon: "M4: double-entry transfer; 100 concurrent transfers keep totals correct",
+    evening: "DSA 76, 239, 20", dsa: [76, 239, 20],
+    resources: "Spring Transaction docs; PostgreSQL docs, Explicit Locking",
+    deliverable: "Passing concurrency test",
+    check: "Do checked exceptions roll back by default? How do you prevent A→B and B→A deadlock?" },
+  { day: 10, date: "Thu 10 Dec", title: "Security", checkpoint: false, lighter: false,
+    morning: "Filter chain, authentication vs authorization, JWT, refresh rotation, OAuth2 flows, CSRF, CORS",
+    afternoon: "M5: signup, login, access and refresh tokens, ownership checks",
+    evening: "DSA 155, 150, 739", dsa: [155, 150, 739],
+    resources: "Spring Security reference; Dan Vega",
+    deliverable: "Tests proving 401 and 403 cases",
+    check: "How do you revoke a JWT? When does CSRF matter?" },
+  { day: 11, date: "Fri 11 Dec", title: "Testing and SQL querying", checkpoint: false, lighter: false,
+    morning: "JUnit 5, Mockito, test slices, Testcontainers; joins, GROUP BY, HAVING, subqueries",
+    afternoon: "M6: unit and integration tests for auth and transfers",
+    evening: "DSA 853, 84, 394; 10 SQL exercises", dsa: [853, 84, 394],
+    resources: "Testcontainers; SQLBolt",
+    deliverable: "Green test run, notes/sql.md",
+    check: "Mock vs spy? WHERE vs HAVING? Why not test against H2?" },
+  { day: 12, date: "Sat 12 Dec", title: "Advanced SQL", checkpoint: false, lighter: false,
+    morning: "CTEs, window functions, NULL behaviour, upsert",
+    afternoon: "M7: statement and balance-history queries",
+    evening: "DSA 704, 35, 34; LeetCode SQL 176, 184, 185", dsa: [704, 35, 34],
+    resources: "PostgreSQL Exercises; PostgreSQL tutorial, window functions",
+    deliverable: "20 solved queries committed",
+    check: "RANK vs DENSE_RANK vs ROW_NUMBER? Write second-highest salary two ways" },
+  { day: 13, date: "Sun 13 Dec", title: "Indexing (lighter day)", checkpoint: false, lighter: true,
+    morning: "B-tree, composite order, covering and partial indexes, selectivity, EXPLAIN ANALYZE, keyset pagination",
+    afternoon: "M8: seed 1M rows, index, paginate; one mock (explain a project)",
+    evening: "DSA 74, 875, 153; weekly review", dsa: [74, 875, 153],
+    resources: "Use The Index, Luke; PostgreSQL docs, Using EXPLAIN",
+    deliverable: "Query plans and timings before and after",
+    check: "When is an index ignored? Why is a large OFFSET slow?" },
+  { day: 14, date: "Mon 14 Dec", title: "ACID, isolation, idempotency · checkpoint 2", checkpoint: true, lighter: false,
+    morning: "ACID, anomalies, isolation levels, MVCC, normalization to 3NF",
+    afternoon: "M9: idempotency keys with a unique constraint; reproduce write skew in two SQL sessions",
+    evening: "DSA 33, 4, 206; checkpoint", dsa: [33, 4, 206],
+    resources: "PostgreSQL docs, Concurrency Control; Hussein Nasser",
+    deliverable: "Duplicate request creates one transfer",
+    check: "PostgreSQL's default isolation? What happens if two identical requests arrive together?" },
+  { day: 15, date: "Tue 15 Dec", title: "Redis and caching", checkpoint: false, lighter: false,
+    morning: "Data types, TTL, eviction, persistence, cache-aside, stampede, distributed lock limits",
+    afternoon: "M10: cache account reads; token-bucket rate limiter in Lua",
+    evening: "DSA 21, 141, 142", dsa: [21, 141, 142],
+    resources: "Redis docs; ByteByteGo",
+    deliverable: "429 test and cache hit metrics",
+    check: "How do you handle stale cache after a write? Why use Lua?" },
+  { day: 16, date: "Wed 16 Dec", title: "Kafka and reliable events", checkpoint: false, lighter: false,
+    morning: "Partitions, offsets, consumer groups, rebalancing, delivery semantics, retries, dead-letter topic; Kafka vs RabbitMQ",
+    afternoon: "M11: transactional outbox, publisher, idempotent consumer, signed webhook",
+    evening: "DSA 19, 143, 2", dsa: [19, 143, 2],
+    resources: "Kafka documentation, Design; Confluent Developer",
+    deliverable: "Kill the consumer mid-run; no lost or double-applied events",
+    check: "Where can duplicates arise? How is order preserved per account?" },
+  { day: 17, date: "Thu 17 Dec", title: "Ship it", checkpoint: false, lighter: false,
+    morning: "Docker layers, Actuator, structured logs, metrics, timeouts, retries, circuit breakers",
+    afternoon: "M12: GitHub Actions, deploy, README, 2-minute demo",
+    evening: "DSA 25, 146, 56", dsa: [25, 146, 56],
+    resources: "GitHub Actions docs; Resilience4j docs; section 3",
+    deliverable: "Live URL and green pipeline",
+    check: "Liveness vs readiness? When does retrying make an outage worse?" },
+  { day: 18, date: "Fri 18 Dec", title: "System design framework", checkpoint: false, lighter: false,
+    morning: "Requirements, estimates, APIs, load balancers, stateless services, CDN, queues",
+    afternoon: "Draw Ledgerline at 100× load; speak it in 20 minutes. Update resume",
+    evening: "DSA 57, 435, 452", dsa: [57, 435, 452],
+    resources: "System Design Primer; Gaurav Sen",
+    deliverable: "Diagram, recording, resume updated with Ledgerline",
+    check: "What breaks first at 100×? Which numbers justify your answer?" },
+  { day: 19, date: "Sat 19 Dec", title: "Data scaling and URL shortener", checkpoint: false, lighter: false,
+    morning: "Replication, sharding, consistent hashing, CAP, consistency models",
+    afternoon: "Design a URL shortener on a timer; implement base62 and consistent hashing",
+    evening: "DSA 55, 45, 134", dsa: [55, 45, 134],
+    resources: "System Design Primer; ByteByteGo",
+    deliverable: "Design note and code",
+    check: "How do you choose a shard key? What does replica lag break?" },
+  { day: 20, date: "Sun 20 Dec", title: "Rate limiter and notifications (lighter day)", checkpoint: false, lighter: true,
+    morning: "Rate-limit algorithms; fan-out, retries, preferences, deduplication; sagas and microservice boundaries",
+    afternoon: "Both designs on paper; one system design mock",
+    evening: "DSA 763, 208, 211; weekly review", dsa: [763, 208, 211],
+    resources: "awesome-system-design-resources",
+    deliverable: "Two design notes and a mock score",
+    check: "Fail open or closed? When would you keep a monolith?" },
+  { day: 21, date: "Mon 21 Dec", title: "LLD foundations · checkpoint 3", checkpoint: true, lighter: false,
+    morning: "SOLID, composition; Strategy, Factory, Observer, State, Builder, Singleton",
+    afternoon: "Parking lot, 90 minutes, working code",
+    evening: "DSA 226, 104, 543; checkpoint", dsa: [226, 104, 543],
+    resources: "Refactoring Guru; awesome-low-level-design",
+    deliverable: "Code and class diagram",
+    check: "Add a new pricing rule: how many classes change?" },
+  { day: 22, date: "Tue 22 Dec", title: "LLD under time, payment design", checkpoint: false, lighter: false,
+    morning: "Splitwise in 90 minutes",
+    afternoon: "Payment system HLD: ledger, idempotency, reconciliation, webhooks",
+    evening: "DSA 110, 100, 572", dsa: [110, 100, 572],
+    resources: "awesome-low-level-design; ByteByteGo payment system material",
+    deliverable: "Code and design note",
+    check: "What if the provider charges but your response times out?" },
+  { day: 23, date: "Wed 23 Dec", title: "DSA sprint: trees and heaps", checkpoint: false, lighter: false,
+    morning: "DSA 235, 236, 102, 199",
+    afternoon: "DSA 98, 230, 105, 124",
+    evening: "DSA 703, 1046, 215, 973; error log", dsa: [235, 236, 102, 199, 98, 230, 105, 124, 703, 1046, 215, 973],
+    resources: "NeetCode roadmap",
+    deliverable: "12 logged problems",
+    check: "What does each DFS call return in 124?" },
+  { day: 24, date: "Thu 24 Dec", title: "DSA sprint: backtracking and graph start", checkpoint: false, lighter: false,
+    morning: "DSA 621, 295, 23, 78",
+    afternoon: "DSA 39, 46, 40, 79, 22",
+    evening: "DSA 200, 695, 133", dsa: [621, 295, 23, 78, 39, 46, 40, 79, 22, 200, 695, 133],
+    resources: "NeetCode; take U forward",
+    deliverable: "12 logged problems, backtracking template",
+    check: "How do you skip duplicate choices?" },
+  { day: 25, date: "Fri 25 Dec", title: "DSA sprint: graphs and 1-D DP", checkpoint: false, lighter: false,
+    morning: "DSA 994, 417, 130, 207, 210",
+    afternoon: "DSA 684, 547, 127, 743; one coding mock",
+    evening: "DSA 70, 746, 198", dsa: [994, 417, 130, 207, 210, 684, 547, 127, 743, 70, 746, 198],
+    resources: "take U forward graph series",
+    deliverable: "BFS, DFS, topological sort, union-find and Dijkstra templates",
+    check: "When is BFS enough? Why does Dijkstra need non-negative weights?" },
+  { day: 26, date: "Sat 26 Dec", title: "DSA sprint: DP", checkpoint: false, lighter: false,
+    morning: "DSA 213, 5, 647, 91, 322",
+    afternoon: "DSA 139, 300, 62, 1143",
+    evening: "DSA 416, 518, 72, 152", dsa: [213, 5, 647, 91, 322, 139, 300, 62, 1143, 416, 518, 72, 152],
+    resources: "NeetCode DP; take U forward DP series",
+    deliverable: "State and transition written for all 13",
+    check: "Say the state in one sentence before coding. Can you reduce the space?" },
+  { day: 27, date: "Sun 27 Dec", title: "Full mock loop (lighter day)", checkpoint: false, lighter: true,
+    morning: "60-minute coding mock",
+    afternoon: "45-minute Java and Spring mock",
+    evening: "Redo 2 failed problems; weekly review", dsa: [],
+    resources: "Section 8 platforms and rubric",
+    deliverable: "Two scorecards and top 3 gaps",
+    check: "Which answers ran past 2 minutes or stayed vague?" },
+  { day: 28, date: "Mon 28 Dec", title: "Design and behavioral · checkpoint 4", checkpoint: true, lighter: false,
+    morning: "System design mock",
+    afternoon: "Rehearse six STAR stories; behavioral mock",
+    evening: "Redo 4 failed problems; checkpoint", dsa: [],
+    resources: "Sections 6 and 7",
+    deliverable: "Story sheet and recordings",
+    check: "Can each story name your own action and a result?" },
+  { day: 29, date: "Tue 29 Dec", title: "Gap filling", checkpoint: false, lighter: false,
+    morning: "Fix gap 1 and 2 from mocks",
+    afternoon: "Fix gap 3; finalize resume, LinkedIn, GitHub",
+    evening: "4 mixed unseen mediums", dsa: [],
+    resources: "Your error log and section 5",
+    deliverable: "Updated profiles, 10 targeted applications",
+    check: "Can you answer 20 random bank questions with 16 or more correct?" },
+  { day: 30, date: "Wed 30 Dec", title: "Final simulation", checkpoint: false, lighter: false,
+    morning: "Online-test simulation: 2 problems, 70 minutes, plus SQL",
+    afternoon: "Final full mock",
+    evening: "Score yourself; plan January", dsa: [],
+    resources: "LeetCode contest archive",
+    deliverable: "Final scorecard and next 14-day plan",
+    check: "Which two areas still score below 3 of 5?" }
+];
 
-function getDayNum() {
-  const start = new Date(START_DATE);
-  const now = new Date();
-  const diff = Math.floor((now - start) / 86400000) + 1;
-  return Math.max(1, Math.min(60, diff));
-}
+const MILESTONES = [
+  { id: "M1", day: 6, title: "M1 skeleton and migrations", doneWhen: "App boots against Postgres" },
+  { id: "M2", day: 7, title: "M2 accounts API and errors", doneWhen: "Validation returns Problem Details" },
+  { id: "M3", day: 8, title: "M3 ledger mapping", doneWhen: "No N+1 in logs" },
+  { id: "M4", day: 9, title: "M4 transfers", doneWhen: "Concurrent test preserves totals" },
+  { id: "M5", day: 10, title: "M5 security", doneWhen: "Cross-user access returns 403 or 404" },
+  { id: "M6", day: 11, title: "M6 tests", doneWhen: "Core paths run on Testcontainers" },
+  { id: "M7", day: 12, title: "M7 statements", doneWhen: "Window-query balance matches account" },
+  { id: "M8", day: 13, title: "M8 indexes and pagination", doneWhen: "Timings recorded at 1M rows" },
+  { id: "M9", day: 14, title: "M9 idempotency", doneWhen: "Replay returns the first response" },
+  { id: "M10", day: 15, title: "M10 cache and rate limit", doneWhen: "429 verified" },
+  { id: "M11", day: 16, title: "M11 outbox and webhooks", doneWhen: "Consumer restart is safe" },
+  { id: "M12", day: 17, title: "M12 CI, deploy, README", doneWhen: "Public URL works" }
+];
 
-function switchTab(name) {
-  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
-  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-  document.getElementById('tab-' + name).classList.add('active');
-  event.target.classList.add('active');
-}
+const README_ITEMS = [
+  "One-line pitch, live link, demo clip",
+  "Architecture diagram and schema",
+  "Run with one docker compose up",
+  "API examples",
+  "Design decisions: locking, idempotency, outbox, indexes",
+  "Measured results only, with how you measured",
+  "Known limitations (including Kafka in-process substitution)"
+];
 
-/* ---- TASKS ---- */
-function getTodayKey() { return new Date().toISOString().split('T')[0]; }
+const DSA_PATTERNS = [
+  { pattern: "Arrays and hashing", priority: "P0", days: "1–4", problems: [[1,"Two Sum"],[217,"Contains Duplicate"],[242,"Valid Anagram"],[49,"Group Anagrams"],[347,"Top K Frequent Elements"],[238,"Product of Array Except Self"],[128,"Longest Consecutive Sequence"],[560,"Subarray Sum Equals K"],[36,"Valid Sudoku"],[53,"Maximum Subarray"],[121,"Best Time to Buy and Sell Stock"],[41,"First Missing Positive"]] },
+  { pattern: "Two pointers", priority: "P0", days: "5–7", problems: [[125,"Valid Palindrome"],[167,"Two Sum II"],[283,"Move Zeroes"],[15,"3Sum"],[11,"Container With Most Water"],[75,"Sort Colors"],[42,"Trapping Rain Water"]] },
+  { pattern: "Sliding window", priority: "P0", days: "7–9", problems: [[3,"Longest Substring Without Repeating Characters"],[424,"Longest Repeating Character Replacement"],[567,"Permutation in String"],[209,"Minimum Size Subarray Sum"],[438,"Find All Anagrams"],[76,"Minimum Window Substring"],[239,"Sliding Window Maximum"]] },
+  { pattern: "Stack", priority: "P1", days: "9–11", problems: [[20,"Valid Parentheses"],[155,"Min Stack"],[150,"Evaluate Reverse Polish Notation"],[739,"Daily Temperatures"],[853,"Car Fleet"],[84,"Largest Rectangle in Histogram"],[394,"Decode String"]] },
+  { pattern: "Binary search", priority: "P0", days: "12–14", problems: [[704,"Binary Search"],[35,"Search Insert Position"],[34,"First and Last Position"],[74,"Search a 2D Matrix"],[875,"Koko Eating Bananas"],[153,"Find Minimum in Rotated Array"],[33,"Search in Rotated Array"],[4,"Median of Two Sorted Arrays"]] },
+  { pattern: "Linked list", priority: "P1", days: "14–17", problems: [[206,"Reverse Linked List"],[21,"Merge Two Sorted Lists"],[141,"Linked List Cycle"],[142,"Cycle II"],[19,"Remove Nth Node From End"],[143,"Reorder List"],[2,"Add Two Numbers"],[25,"Reverse Nodes in k-Group"],[146,"LRU Cache"]] },
+  { pattern: "Intervals and greedy", priority: "P1", days: "17–20", problems: [[56,"Merge Intervals"],[57,"Insert Interval"],[435,"Non-overlapping Intervals"],[452,"Minimum Arrows to Burst Balloons"],[55,"Jump Game"],[45,"Jump Game II"],[134,"Gas Station"],[763,"Partition Labels"]] },
+  { pattern: "Trie", priority: "P2", days: "20", problems: [[208,"Implement Trie"],[211,"Add and Search Words"]] },
+  { pattern: "Trees", priority: "P0", days: "21–23", problems: [[226,"Invert Binary Tree"],[104,"Maximum Depth"],[543,"Diameter"],[110,"Balanced Binary Tree"],[100,"Same Tree"],[572,"Subtree of Another Tree"],[235,"LCA of a BST"],[236,"LCA of a Binary Tree"],[102,"Level Order Traversal"],[199,"Right Side View"],[98,"Validate BST"],[230,"Kth Smallest in BST"],[105,"Construct from Preorder and Inorder"],[124,"Maximum Path Sum"]] },
+  { pattern: "Heap", priority: "P1", days: "23–24", problems: [[703,"Kth Largest in a Stream"],[1046,"Last Stone Weight"],[215,"Kth Largest Element"],[973,"K Closest Points"],[621,"Task Scheduler"],[295,"Median from Data Stream"],[23,"Merge k Sorted Lists"]] },
+  { pattern: "Backtracking", priority: "P2", days: "24", problems: [[78,"Subsets"],[39,"Combination Sum"],[46,"Permutations"],[40,"Combination Sum II"],[79,"Word Search"],[22,"Generate Parentheses"]] },
+  { pattern: "Graphs", priority: "P0", days: "24–25", problems: [[200,"Number of Islands"],[695,"Max Area of Island"],[133,"Clone Graph"],[994,"Rotting Oranges"],[417,"Pacific Atlantic Water Flow"],[130,"Surrounded Regions"],[207,"Course Schedule"],[210,"Course Schedule II"],[684,"Redundant Connection"],[547,"Number of Provinces"],[127,"Word Ladder"],[743,"Network Delay Time"]] },
+  { pattern: "Dynamic programming", priority: "P1", days: "25–26", problems: [[70,"Climbing Stairs"],[746,"Min Cost Climbing Stairs"],[198,"House Robber"],[213,"House Robber II"],[5,"Longest Palindromic Substring"],[647,"Palindromic Substrings"],[91,"Decode Ways"],[322,"Coin Change"],[139,"Word Break"],[300,"Longest Increasing Subsequence"],[62,"Unique Paths"],[1143,"Longest Common Subsequence"],[416,"Partition Equal Subset Sum"],[518,"Coin Change II"],[72,"Edit Distance"],[152,"Maximum Product Subarray"]] }
+];
 
-function toggleTask(el) {
-  const id = el.dataset.id;
-  const key = 'task_' + getTodayKey() + '_' + id;
-  const done = !el.classList.contains('done');
-  el.classList.toggle('done', done);
-  localStorage.setItem(key, done ? '1' : '0');
-  updateProgress();
-}
+const QUESTIONS = [
+  [1,"Core Java","How does HashMap work?","Spread hash picks a bucket; collisions chain, becoming a tree at 8 entries if capacity is at least 64; resizes at load 0.75."],
+  [2,"Core Java","equals/hashCode contract?","Equal objects must share a hash. Breaking it loses entries in hash collections."],
+  [3,"Core Java","HashMap vs ConcurrentHashMap?","The latter is thread-safe via CAS and per-bin locks, with weakly consistent iterators and no nulls."],
+  [4,"Core Java","ArrayList vs LinkedList?","ArrayList has O(1) indexing and good locality; LinkedList rarely wins in practice."],
+  [5,"Core Java","How to make a class immutable?","Final class and fields, no setters, defensive copies in and out."],
+  [6,"Core Java","Checked vs unchecked exceptions?","Checked must be declared or caught; unchecked usually signal bugs or are unrecoverable in place."],
+  [7,"Core Java","try-with-resources?","Closes AutoCloseables in reverse order; close failures are suppressed exceptions."],
+  [8,"Core Java","map vs flatMap?","map transforms one to one; flatMap flattens nested streams or optionals."],
+  [9,"Core Java","Are streams lazy?","Intermediate operations run only when a terminal one executes, and may short-circuit."],
+  [10,"Core Java","What is type erasure?","Generic types are mostly removed at runtime, so no new T() or instanceof List<String>."],
+  [11,"Core Java","extends vs super wildcard?","Producer extends, consumer super."],
+  [12,"Core Java","String, StringBuilder, StringBuffer?","Immutable; mutable unsynchronized; mutable synchronized."],
+  [13,"Core Java","Interface vs abstract class?","Interfaces give multiple type inheritance; abstract classes share state and constructors."],
+  [14,"Concurrency","Thread vs Runnable vs Callable?","Thread executes; Runnable is a task; Callable returns a value and may throw."],
+  [15,"Concurrency","synchronized vs ReentrantLock?","Both are reentrant; the lock adds tryLock, interruption, fairness and conditions."],
+  [16,"Concurrency","What does volatile guarantee?","Visibility and ordering, not compound atomicity."],
+  [17,"Concurrency","How do atomics work?","Compare-and-swap with retry; heavy contention favours LongAdder for counters."],
+  [18,"Concurrency","Deadlock conditions and fix?","Mutual exclusion, hold-and-wait, no preemption, circular wait; order locks or time out."],
+  [19,"Concurrency","wait vs sleep?","wait releases the monitor and needs a loop check; sleep keeps locks."],
+  [20,"Concurrency","ThreadPoolExecutor flow?","Core threads, then queue, then extra threads up to max, then rejection."],
+  [21,"Concurrency","Pool sizing?","CPU work near core count; I/O work higher, based on wait/compute ratio, then measure."],
+  [22,"Concurrency","thenApply vs thenCompose?","Transform a value vs chain another future."],
+  [23,"Concurrency","Virtual threads?","Cheap JVM-scheduled threads for blocking I/O; don't pool them; limit downstream resources."],
+  [24,"Concurrency","ThreadLocal risk?","Values leak or cross requests in pools unless removed."],
+  [25,"JVM","Heap vs stack?","Heap holds shared objects; each thread's stack holds frames and locals."],
+  [26,"JVM","What is metaspace?","Native memory for class metadata."],
+  [27,"JVM","How does GC find garbage?","Traces reachability from GC roots such as stacks and static fields."],
+  [28,"JVM","Why generations?","Most objects die young, so young collections are cheap."],
+  [29,"JVM","G1 vs ZGC?","G1 balances throughput and pause targets; ZGC targets very low pauses at some resource cost."],
+  [30,"JVM","Class loading?","Load, link, initialize; loaders delegate to parents first."],
+  [31,"JVM","Find a memory leak?","Watch post-GC heap, take dumps, inspect dominators and paths to roots."],
+  [32,"Spring Boot","IoC and DI?","The container creates and wires objects; dependencies are supplied, ideally by constructor."],
+  [33,"Spring Boot","Bean lifecycle?","Instantiate, inject, aware callbacks, pre-init processors, init, post-init processors, use, destroy."],
+  [34,"Spring Boot","Bean scopes?","Singleton by default; prototype, request, session and others."],
+  [35,"Spring Boot","Are singletons thread-safe?","Not automatically; keep them stateless."],
+  [36,"Spring Boot","What does @SpringBootApplication do?","Combines configuration, auto-configuration and component scanning."],
+  [37,"Spring Boot","How does auto-configuration work?","Candidate configurations apply conditionally on classpath, properties and existing beans."],
+  [38,"Spring Boot","Profiles?","Select beans and properties per environment."],
+  [39,"Spring Boot","Global exception handling?","RestControllerAdvice with ExceptionHandler, returning a consistent Problem Detail."],
+  [40,"Spring Boot","Why did @Transactional not apply?","Self-invocation bypasses the proxy; also check bean management and method eligibility."],
+  [41,"Spring Boot","Actuator?","Health, metrics and operational endpoints; expose only what is needed and secure them."],
+  [42,"Spring Boot","Filter vs interceptor vs aspect?","Servlet level; MVC handler level; bean method level."],
+  [43,"JPA and Hibernate","N+1 problem?","One query loads parents, then one per association; use fetch join, entity graph, batching or projections."],
+  [44,"JPA and Hibernate","Lazy vs eager?","Load on access vs with the owner; prefer lazy and fetch per use case."],
+  [45,"JPA and Hibernate","LazyInitializationException?","Lazy access after the persistence context closed; fetch inside the transaction or project."],
+  [46,"JPA and Hibernate","Dirty checking?","Managed entities are compared at flush and updates issued automatically."],
+  [47,"JPA and Hibernate","Optimistic vs pessimistic locking?","Version check on write vs database lock on read; choose by contention."],
+  [48,"JPA and Hibernate","REQUIRED vs REQUIRES_NEW?","Join or create vs suspend and start independent transaction, using another connection."],
+  [49,"JPA and Hibernate","Default rollback rule?","Unchecked exceptions and errors roll back; checked do not unless configured."],
+  [50,"JPA and Hibernate","persist vs merge?","persist manages the given instance; merge returns a managed copy."],
+  [51,"SQL and databases","Inner vs left join?","Matches only vs all left rows with NULLs where unmatched."],
+  [52,"SQL and databases","How does a B-tree index help?","Ordered lookup and range scans, at write and storage cost."],
+  [53,"SQL and databases","Composite index order?","Usually equality columns first, then range or sort; leading columns matter."],
+  [54,"SQL and databases","ACID?","Atomicity, consistency, isolation, durability."],
+  [55,"SQL and databases","Isolation levels?","Read uncommitted, read committed, repeatable read, serializable; PostgreSQL defaults to read committed."],
+  [56,"SQL and databases","Normalization?","1NF atomic values; 2NF no partial key dependency; 3NF no transitive dependency."],
+  [57,"SQL and databases","Debug a slow query?","EXPLAIN ANALYZE, compare estimates with actual rows, check scans, sorts, joins and statistics."],
+  [58,"SQL and databases","MVCC?","Readers see row versions in a snapshot, so ordinary reads and writes rarely block each other."],
+  [59,"REST and API design","401 vs 403?","Not authenticated vs authenticated but not allowed."],
+  [60,"REST and API design","400, 409, 422, 429?","Bad request; state conflict; semantically invalid; too many requests."],
+  [61,"REST and API design","Idempotency?","Repeating has the same intended effect; protect POST with a stored key."],
+  [62,"REST and API design","PUT vs PATCH?","Replace vs partial change; PATCH is not guaranteed idempotent."],
+  [63,"REST and API design","Versioning?","URI, header or media type; prefer additive compatible changes."],
+  [64,"REST and API design","Offset vs cursor pagination?","Offset is simple but drifts and slows; cursor uses a stable ordered key."],
+  [65,"System design basics","L4 vs L7 load balancing?","Route by connection vs by HTTP content."],
+  [66,"System design basics","Cache-aside?","Read cache, fall back to database, fill; invalidate on write and set TTL."],
+  [67,"System design basics","CAP?","During a partition, choose consistency or availability."],
+  [68,"System design basics","Replication vs sharding?","Copy data for availability and reads vs split it for capacity and writes."],
+  [69,"System design basics","Token bucket?","Tokens refill at a rate; capacity allows bursts."],
+  [70,"System design basics","At-least-once delivery?","Duplicates are possible, so consumers must be idempotent."],
+  [71,"System design basics","Outbox pattern?","Save data and event in one transaction; publish later."],
+  [72,"System design basics","Circuit breaker?","Stop calls to a failing dependency, then probe before recovery."]
+];
 
-function loadTodayTasks() {
-  const day = getTodayKey();
-  document.querySelectorAll('.task-item').forEach(el => {
-    const key = 'task_' + day + '_' + el.dataset.id;
-    if (localStorage.getItem(key) === '1') el.classList.add('done');
-  });
-  updateProgress();
-}
+const STAR_STORIES = [
+  { id: "bug", title: "A hard bug", material: "Socket.IO/Redis adapter under PM2 clustering", cover: "Symptom, hypotheses, evidence, fix, verification" },
+  { id: "decision", title: "A technical decision", material: "DFS graph validator or layered refactor", cover: "Options, tradeoff, why" },
+  { id: "disagree", title: "A disagreement", material: "A real review or design discussion", cover: "Their view, your evidence, outcome" },
+  { id: "failure", title: "A failure", material: "A real mistake you owned", cover: "Impact, repair, changed habit" },
+  { id: "deadline", title: "A tight deadline", material: "A real delivery", cover: "Scope cut, communication" },
+  { id: "learning", title: "Learning fast", material: "A new tool used at work or freelance", cover: "Plan, first result, gap left" }
+];
 
-function updateProgress() {
-  const day = getTodayKey();
-  const all = document.querySelectorAll('.task-item');
-  let done = 0;
-  all.forEach(el => {
-    if (localStorage.getItem('task_' + day + '_' + el.dataset.id) === '1') done++;
-  });
-  const pct = Math.round((done / all.length) * 100);
-  document.getElementById('progressPct').textContent = pct + '%';
-  document.getElementById('progressFill').style.width = pct + '%';
-}
+const MOCK_SCHEDULE = [
+  { day: 6, type: "Coding", pass: "Baseline only" },
+  { day: 13, type: "Project deep dive", pass: "3.0 average" },
+  { day: 20, type: "System design", pass: "3.0" },
+  { day: 25, type: "Coding", pass: "3.5" },
+  { day: 27, type: "Coding + Java/Spring", pass: "3.5 each" },
+  { day: 28, type: "System design + Behavioral", pass: "3.5 each" },
+  { day: 30, type: "Full loop", pass: "4.0 coding, 3.5 others" }
+];
 
-/* ---- WEEK TASKS ---- */
-function toggleWeekTask(el, id) {
-  const done = !el.classList.contains('done');
-  el.classList.toggle('done', done);
-  localStorage.setItem('wtask_' + id, done ? '1' : '0');
-  updateWeekPcts();
-}
+const STORAGE_KEY = "abrar_java_30d_sprint_v1";
 
-function loadWeekTasks() {
-  document.querySelectorAll('.week-item[onclick]').forEach(el => {
-    const fn = el.getAttribute('onclick');
-    const match = fn.match(/'([^']+)'\)/);
-    if (match) {
-      const id = match[1];
-      if (localStorage.getItem('wtask_' + id) === '1') el.classList.add('done');
-    }
-  });
-  updateWeekPcts();
-}
-
-function updateWeekPcts() {
-  ['w1','w2','w3','w4','w5','w6','w7'].forEach(wk => {
-    const el = document.getElementById(wk);
-    if (!el) return;
-    const items = el.querySelectorAll('.week-item[onclick]');
-    let done = 0;
-    items.forEach(i => { if (i.classList.contains('done')) done++; });
-    const pct = items.length ? Math.round(done / items.length * 100) : 0;
-    const pctEl = document.getElementById(wk + 'pct');
-    if (pctEl) pctEl.textContent = pct + '%';
-  });
-}
-
-/* ---- LEET ---- */
-function saveLeet() {
-  const val = parseInt(document.getElementById('leetInput').value) || 314;
-  localStorage.setItem('leetCount', val);
-  document.getElementById('statLeet').textContent = val;
-}
-
-function loadLeet() {
-  const val = localStorage.getItem('leetCount') || '314';
-  document.getElementById('statLeet').textContent = val;
-  document.getElementById('leetInput').value = val;
-}
-
-/* ---- TODAY NOTE ---- */
-function saveTodayNote() {
-  const val = document.getElementById('todayNote').value;
-  localStorage.setItem('todayNote_' + getTodayKey(), val);
-}
-
-function loadTodayNote() {
-  const val = localStorage.getItem('todayNote_' + getTodayKey()) || '';
-  document.getElementById('todayNote').value = val;
-}
-
-/* ---- APPLICATIONS ---- */
-let applications = JSON.parse(localStorage.getItem('applications') || '[]');
-let editingId = null;
-
-function addApplication() {
-  const company = document.getElementById('appCompany').value.trim();
-  const role = document.getElementById('appRole').value.trim();
-  const status = document.getElementById('appStatus').value;
-  if (!company) return;
-  const app = { id: Date.now(), company, role, status, notes: '', date: getTodayKey() };
-  applications.push(app);
-  saveApps();
-  renderApps();
-  document.getElementById('appCompany').value = '';
-  document.getElementById('appRole').value = '';
-  updateStats();
-}
-
-function saveApps() { localStorage.setItem('applications', JSON.stringify(applications)); }
-
-const statusLabel = { applied:'Applied', screening:'Screening', interview:'Interview', offer:'Offer 🎉', rejected:'Rejected', ghosted:'Ghosted' };
-
-function renderApps() {
-  const el = document.getElementById('appList');
-  if (!applications.length) {
-    el.innerHTML = '<div class="empty-state"><div class="empty-icon">📋</div>No applications yet — start applying!</div>';
-    return;
-  }
-  const sorted = [...applications].reverse();
-  el.innerHTML = '<table class="app-table"><thead><tr><th>Company</th><th>Role</th><th>Status</th><th>Date</th><th></th></tr></thead><tbody>' +
-    sorted.map(a => `<tr>
-      <td style="color:var(--text);font-weight:500">${a.company}</td>
-      <td>${a.role || '—'}</td>
-      <td><span class="status-badge s-${a.status}">${statusLabel[a.status]}</span></td>
-      <td style="color:var(--text3)">${a.date}</td>
-      <td><button class="btn btn-sm" style="background:transparent;border:1px solid var(--border2);color:var(--text2);" onclick="openEdit(${a.id})">Edit</button></td>
-    </tr>`).join('') + '</tbody></table>';
-}
-
-function openEdit(id) {
-  editingId = id;
-  const a = applications.find(x => x.id === id);
-  document.getElementById('editCompany').value = a.company;
-  document.getElementById('editRole').value = a.role || '';
-  document.getElementById('editStatus').value = a.status;
-  document.getElementById('editNotes').value = a.notes || '';
-  document.getElementById('editModal').classList.add('open');
-}
-
-function closeModal() { document.getElementById('editModal').classList.remove('open'); editingId = null; }
-
-function saveEdit() {
-  const a = applications.find(x => x.id === editingId);
-  if (!a) return;
-  a.company = document.getElementById('editCompany').value;
-  a.role = document.getElementById('editRole').value;
-  a.status = document.getElementById('editStatus').value;
-  a.notes = document.getElementById('editNotes').value;
-  saveApps(); renderApps(); closeModal(); updateStats();
-}
-
-function deleteApp() {
-  applications = applications.filter(x => x.id !== editingId);
-  saveApps(); renderApps(); closeModal(); updateStats();
-}
-
-/* ---- STREAK / HEAT ---- */
-function buildHeatGrid() {
-  const grid = document.getElementById('heatGrid');
-  const today = getDayNum();
-  grid.innerHTML = '';
-  for (let i = 1; i <= 60; i++) {
-    const cell = document.createElement('div');
-    cell.className = 'heat-cell';
-    if (i === today) cell.classList.add('today');
-    if (localStorage.getItem('streak_day_' + i) === '1') cell.classList.add('active');
-    cell.title = 'Day ' + i;
-    cell.onclick = () => {
-      const key = 'streak_day_' + i;
-      const active = localStorage.getItem(key) === '1';
-      localStorage.setItem(key, active ? '0' : '1');
-      cell.classList.toggle('active');
-      updateStreak();
+function defaultState() {
+  const days = {};
+  DAYS_DATA.forEach(d => {
+    days[d.day] = {
+      morningDone: false,
+      afternoonDone: false,
+      eveningDone: false,
+      appsDone: false,
+      checkAnswered: false,
+      commitUrl: "",
+      dsaPlanned: d.dsa.length || 3,
+      dsaUnaided: 0,
+      redosDue: 0,
+      redosDone: 0,
+      spokenAnswers: 0,
+      appsSent: 0,
+      referralsSent: 0,
+      replies: 0,
+      mockScore: "",
+      sleepHours: "",
+      energy: "",
+      notes: ""
     };
-    grid.appendChild(cell);
-  }
-  updateStreak();
+  });
+  return {
+    selectedDay: 1,
+    days,
+    milestones: {},
+    readme: {},
+    dsaStatus: {}, // id -> 'green' | 'yellow' | 'red'
+    dsaNotes: {},
+    questionsDone: {},
+    starNotes: {},
+    mockScores: {}
+  };
 }
 
-function updateStreak() {
-  let streak = 0;
-  const today = getDayNum();
-  for (let i = today; i >= 1; i--) {
-    if (localStorage.getItem('streak_day_' + i) === '1') streak++;
-    else break;
-  }
-  document.getElementById('statStreak').textContent = streak;
-}
+let state = loadState();
 
-function markHabit(type, val) {
-  const key = 'habit_' + getTodayKey() + '_' + type;
-  localStorage.setItem(key, val ? '1' : '0');
-  renderHabitLog();
-  if (val) {
-    const dayKey = 'streak_day_' + getDayNum();
-    const habits = ['dsa','apply','study'];
-    const allDone = habits.every(h => localStorage.getItem('habit_' + getTodayKey() + '_' + h) === '1');
-    if (allDone) { localStorage.setItem(dayKey, '1'); buildHeatGrid(); }
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    const def = defaultState();
+    return {
+      ...def,
+      ...parsed,
+      days: { ...def.days, ...(parsed.days || {}) }
+    };
+  } catch (e) {
+    return defaultState();
   }
 }
 
-function renderHabitLog() {
-  const el = document.getElementById('habitLog');
-  const days = [];
-  for (let i = getDayNum(); i >= Math.max(1, getDayNum()-6); i--) {
-    const dateStr = new Date(new Date(START_DATE).getTime() + (i-1)*86400000).toISOString().split('T')[0];
-    const dsa = localStorage.getItem('habit_' + dateStr + '_dsa');
-    const apply = localStorage.getItem('habit_' + dateStr + '_apply');
-    const study = localStorage.getItem('habit_' + dateStr + '_study');
-    days.push(`<div style="display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--border);">
-      <span style="color:var(--text3);font-size:0.65rem;min-width:60px;">Day ${i}</span>
-      <span style="${dsa==='1'?'color:var(--accent)':dsa==='0'?'color:var(--red)':'color:var(--text3)'}">DSA: ${dsa==='1'?'✓':dsa==='0'?'✗':'—'}</span>
-      <span style="${apply==='1'?'color:var(--accent)':apply==='0'?'color:var(--red)':'color:var(--text3)'}">Apply: ${apply==='1'?'✓':apply==='0'?'✗':'—'}</span>
-      <span style="${study==='1'?'color:var(--accent)':study==='0'?'color:var(--red)':'color:var(--text3)'}">Study: ${study==='1'?'✓':study==='0'?'✗':'—'}</span>
-    </div>`);
-  }
-  el.innerHTML = days.join('');
+function saveState() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  renderStatsBar();
 }
 
-/* ---- NOTES ---- */
-let notesTimer;
-function initNotes() {
-  const area = document.getElementById('notesArea');
-  area.value = localStorage.getItem('grindNotes') || '';
-  area.addEventListener('input', () => {
-    clearTimeout(notesTimer);
-    notesTimer = setTimeout(() => {
-      localStorage.setItem('grindNotes', area.value);
-      document.getElementById('notesSaved').textContent = 'Saved ' + new Date().toLocaleTimeString();
-    }, 800);
+// Timer Logic
+let timerSeconds = 25 * 60;
+let timerInterval = null;
+
+function updateTimerDisplay() {
+  const m = Math.floor(timerSeconds / 60);
+  const s = timerSeconds % 60;
+  document.getElementById("timerDisplay").textContent =
+    String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+}
+
+function startTimer() {
+  if (timerInterval) return;
+  timerInterval = setInterval(() => {
+    if (timerSeconds > 0) {
+      timerSeconds--;
+      updateTimerDisplay();
+    } else {
+      pauseTimer();
+      alert("Time is up! Wrap up, dry run, and log your result.");
+    }
+  }, 1000);
+}
+
+function pauseTimer() {
+  clearInterval(timerInterval);
+  timerInterval = null;
+}
+
+function setTimer(mins) {
+  pauseTimer();
+  timerSeconds = mins * 60;
+  updateTimerDisplay();
+}
+
+// Tabs
+document.getElementById("navTabs").addEventListener("click", e => {
+  if (!e.target.classList.contains("tab-btn")) return;
+  document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+  e.target.classList.add("active");
+  document.getElementById("tab-" + e.target.dataset.tab).classList.add("active");
+  if (e.target.dataset.tab === "accountability") renderAccountability();
+});
+
+// Stats Bar
+function renderStatsBar() {
+  let daysCompleted = 0;
+  let totalApps = 0;
+  let totalReferrals = 0;
+  let totalSpoken = 0;
+
+  Object.values(state.days).forEach(d => {
+    if (d.morningDone && d.afternoonDone && d.eveningDone) daysCompleted++;
+    totalApps += Number(d.appsSent) || 0;
+    totalReferrals += Number(d.referralsSent) || 0;
+    totalSpoken += Number(d.spokenAnswers) || 0;
+  });
+
+  const dsaVals = Object.values(state.dsaStatus);
+  const dsaSolved = dsaVals.filter(v => v === "green" || v === "yellow" || v === "red").length;
+  const dsaGreen = dsaVals.filter(v => v === "green").length;
+  const dsaRedos = dsaVals.filter(v => v === "yellow" || v === "red").length;
+  const qDone = Object.values(state.questionsDone).filter(Boolean).length;
+  const mDone = Object.values(state.milestones).filter(Boolean).length;
+
+  document.getElementById("statsBar").innerHTML = `
+    <div class="stat-card">
+      <div class="stat-label">Sprint Days Done</div>
+      <div class="stat-value">${daysCompleted} / 30</div>
+      <div class="progress-track"><div class="progress-fill" style="width:${(daysCompleted/30)*100}%"></div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">DSA Attempted (Green)</div>
+      <div class="stat-value">${dsaSolved} / 115 <span style="font-size:0.8rem;color:var(--green);">(${dsaGreen})</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:${(dsaSolved/115)*100}%"></div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Redos Queued (Y/R)</div>
+      <div class="stat-value" style="color:${dsaRedos > 0 ? 'var(--yellow)' : 'var(--text)'}">${dsaRedos}</div>
+      <div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px;">Redo on +2, +7, +14d</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Ledgerline Milestones</div>
+      <div class="stat-value">${mDone} / 12</div>
+      <div class="progress-track"><div class="progress-fill" style="width:${(mDone/12)*100}%"></div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">72 Q&A Rehearsed</div>
+      <div class="stat-value">${qDone} / 72</div>
+      <div class="progress-track"><div class="progress-fill" style="width:${(qDone/72)*100}%"></div></div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Apps / Referrals / Spoken</div>
+      <div class="stat-value">${totalApps} / ${totalReferrals} / ${totalSpoken}</div>
+      <div style="font-size:0.72rem;color:var(--text-muted);margin-top:4px;">Target: 150+ apps</div>
+    </div>
+  `;
+  document.getElementById("qCountBadge").textContent = `${qDone} / 72 Rehearsed`;
+}
+
+// Day Selector & Detail
+function renderDaySelector() {
+  const el = document.getElementById("daySelector");
+  el.innerHTML = DAYS_DATA.map(d => {
+    const log = state.days[d.day];
+    const isDone = log.morningDone && log.afternoonDone && log.eveningDone;
+    const isActive = state.selectedDay === d.day;
+    return `
+      <div class="day-pill ${isActive ? 'active' : ''} ${isDone ? 'done' : ''} ${d.checkpoint ? 'checkpoint' : ''}"
+           onclick="selectDay(${d.day})">
+        <div class="dp-num">D${d.day}</div>
+        <div class="dp-date">${d.date.replace(' Dec','')}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function selectDay(dayNum) {
+  state.selectedDay = dayNum;
+  saveState();
+  renderDaySelector();
+  renderDayDetail();
+}
+
+const DSA_TITLE_MAP = {};
+DSA_PATTERNS.forEach(p => p.problems.forEach(([id, title]) => DSA_TITLE_MAP[id] = title));
+
+function cycleDsaStatus(id) {
+  const order = [null, "green", "yellow", "red"];
+  const cur = state.dsaStatus[id] || null;
+  const next = order[(order.indexOf(cur) + 1) % order.length];
+  if (next) state.dsaStatus[id] = next;
+  else delete state.dsaStatus[id];
+  saveState();
+  renderDayDetail();
+  renderDsa();
+}
+
+function renderDayDetail() {
+  const d = DAYS_DATA.find(x => x.day === state.selectedDay);
+  const log = state.days[d.day];
+
+  const dsaChipsHtml = d.dsa.length ? `
+    <div style="margin-top:12px;">
+      <span style="font-size:0.78rem;color:var(--text-muted);font-weight:600;">TODAY'S DSA (Click to cycle status: Unsolved → Green → Yellow → Red):</span>
+      <div class="dsa-chip-row">
+        ${d.dsa.map(id => {
+          const st = state.dsaStatus[id];
+          return `<span class="dsa-chip ${st ? 'status-' + st : ''}" onclick="cycleDsaStatus(${id})">
+            #${id} ${DSA_TITLE_MAP[id] || ''} ${st ? '['+st.toUpperCase()+']' : ''}
+          </span>`;
+        }).join("")}
+      </div>
+    </div>
+  ` : "";
+
+  document.getElementById("dayDetailContainer").innerHTML = `
+    <div class="card">
+      <div class="day-detail-header">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="badge badge-blue">Day ${d.day} · ${d.date}</span>
+            ${d.checkpoint ? '<span class="badge badge-purple">Checkpoint</span>' : ''}
+            ${d.lighter ? '<span class="badge badge-green">Lighter Day (~5h)</span>' : ''}
+          </div>
+          <h2 style="margin-top:8px;font-size:1.25rem;">${d.title}</h2>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button onclick="selectDay(${Math.max(1, d.day - 1)})" ${d.day === 1 ? 'disabled' : ''}>← Prev</button>
+          <button onclick="selectDay(${Math.min(30, d.day + 1)})" ${d.day === 30 ? 'disabled' : ''}>Next →</button>
+        </div>
+      </div>
+
+      <div class="block-list">
+        <label class="block-item ${log.morningDone ? 'checked' : ''}">
+          <input type="checkbox" ${log.morningDone ? 'checked' : ''} onchange="toggleDayField(${d.day}, 'morningDone', this.checked)">
+          <div>
+            <div class="block-time">Morning (2–3h · Learn)</div>
+            <div class="block-text">${d.morning}</div>
+          </div>
+        </label>
+
+        <label class="block-item ${log.afternoonDone ? 'checked' : ''}">
+          <input type="checkbox" ${log.afternoonDone ? 'checked' : ''} onchange="toggleDayField(${d.day}, 'afternoonDone', this.checked)">
+          <div>
+            <div class="block-time">Afternoon (2–3h · Build / Practise)</div>
+            <div class="block-text">${d.afternoon}</div>
+          </div>
+        </label>
+
+        <label class="block-item ${log.eveningDone ? 'checked' : ''}">
+          <input type="checkbox" ${log.eveningDone ? 'checked' : ''} onchange="toggleDayField(${d.day}, 'eveningDone', this.checked)">
+          <div>
+            <div class="block-time">Evening (1–2h · DSA & Revision)</div>
+            <div class="block-text">${d.evening}</div>
+          </div>
+        </label>
+
+        <label class="block-item ${log.appsDone ? 'checked' : ''}">
+          <input type="checkbox" ${log.appsDone ? 'checked' : ''} onchange="toggleDayField(${d.day}, 'appsDone', this.checked)">
+          <div>
+            <div class="block-time">Daily Job Search (30–45m)</div>
+            <div class="block-text">5–8 tailored applications, 3 referral requests, 2 recruiter/founder messages, due follow-ups, refresh Naukri.</div>
+          </div>
+        </label>
+
+        <label class="block-item ${log.checkAnswered ? 'checked' : ''}">
+          <input type="checkbox" ${log.checkAnswered ? 'checked' : ''} onchange="toggleDayField(${d.day}, 'checkAnswered', this.checked)">
+          <div>
+            <div class="block-time" style="color:var(--yellow);">End-of-Day Self-Check (Answer aloud without notes)</div>
+            <div class="block-text">${d.check}</div>
+          </div>
+        </label>
+      </div>
+
+      ${dsaChipsHtml}
+
+      <div class="meta-box" style="margin-top:14px;">
+        <strong>Deliverable:</strong> ${d.deliverable} &nbsp;|&nbsp; <strong>Resources:</strong> ${d.resources}
+      </div>
+
+      <h3>Daily Accountability Sheet Metrics</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label>Commit URL</label>
+          <input type="url" placeholder="https://github.com/..." value="${escapeAttr(log.commitUrl)}" onchange="updateDayField(${d.day}, 'commitUrl', this.value)">
+        </div>
+        <div class="field">
+          <label>DSA Planned</label>
+          <input type="number" min="0" value="${log.dsaPlanned}" onchange="updateDayField(${d.day}, 'dsaPlanned', this.value)">
+        </div>
+        <div class="field">
+          <label>DSA Solved Unaided</label>
+          <input type="number" min="0" value="${log.dsaUnaided}" onchange="updateDayField(${d.day}, 'dsaUnaided', this.value)">
+        </div>
+        <div class="field">
+          <label>Redos Due</label>
+          <input type="number" min="0" value="${log.redosDue}" onchange="updateDayField(${d.day}, 'redosDue', this.value)">
+        </div>
+        <div class="field">
+          <label>Redos Done</label>
+          <input type="number" min="0" value="${log.redosDone}" onchange="updateDayField(${d.day}, 'redosDone', this.value)">
+        </div>
+        <div class="field">
+          <label>Spoken Answers</label>
+          <input type="number" min="0" value="${log.spokenAnswers}" onchange="updateDayField(${d.day}, 'spokenAnswers', this.value)">
+        </div>
+        <div class="field">
+          <label>Applications Sent</label>
+          <input type="number" min="0" value="${log.appsSent}" onchange="updateDayField(${d.day}, 'appsSent', this.value)">
+        </div>
+        <div class="field">
+          <label>Referrals Sent</label>
+          <input type="number" min="0" value="${log.referralsSent}" onchange="updateDayField(${d.day}, 'referralsSent', this.value)">
+        </div>
+        <div class="field">
+          <label>Replies Received</label>
+          <input type="number" min="0" value="${log.replies}" onchange="updateDayField(${d.day}, 'replies', this.value)">
+        </div>
+        <div class="field">
+          <label>Mock Score (1–5)</label>
+          <input type="text" placeholder="e.g. 3.2" value="${escapeAttr(log.mockScore)}" onchange="updateDayField(${d.day}, 'mockScore', this.value)">
+        </div>
+        <div class="field">
+          <label>Sleep Hours</label>
+          <input type="number" step="0.5" min="0" max="15" placeholder="7.5" value="${escapeAttr(log.sleepHours)}" onchange="updateDayField(${d.day}, 'sleepHours', this.value)">
+        </div>
+        <div class="field">
+          <label>Energy (1–5)</label>
+          <input type="number" min="1" max="5" placeholder="4" value="${escapeAttr(log.energy)}" onchange="updateDayField(${d.day}, 'energy', this.value)">
+        </div>
+      </div>
+      <div class="field" style="margin-top:10px;">
+        <label>Biggest Gap, Missed Insight & Tomorrow's First Task</label>
+        <textarea placeholder="Log bug/missed insight, self-check answer notes, and tomorrow's 08:30 first task..." onchange="updateDayField(${d.day}, 'notes', this.value)">${escapeHtml(log.notes)}</textarea>
+      </div>
+    </div>
+  `;
+}
+
+function toggleDayField(day, field, val) {
+  state.days[day][field] = val;
+  saveState();
+  renderDaySelector();
+  renderDayDetail();
+}
+
+function updateDayField(day, field, val) {
+  state.days[day][field] = val;
+  saveState();
+}
+
+// Ledgerline Tab
+function renderLedgerline() {
+  document.getElementById("milestoneTableBody").innerHTML = MILESTONES.map(m => {
+    const done = !!state.milestones[m.id];
+    return `
+      <tr>
+        <td><input type="checkbox" ${done ? 'checked' : ''} onchange="toggleMilestone('${m.id}', this.checked)" style="width:16px;height:16px;accent-color:var(--green);"></td>
+        <td><code>Day ${m.day}</code></td>
+        <td style="${done ? 'text-decoration:line-through;color:var(--text-muted);' : 'font-weight:600;'}">${m.title}</td>
+        <td>${m.doneWhen}</td>
+      </tr>
+    `;
+  }).join("");
+
+  document.getElementById("readmeChecklist").innerHTML = README_ITEMS.map((item, idx) => {
+    const done = !!state.readme[idx];
+    return `
+      <label class="checklist-row ${done ? 'checked' : ''}">
+        <input type="checkbox" ${done ? 'checked' : ''} onchange="toggleReadme(${idx}, this.checked)">
+        <span>${item}</span>
+      </label>
+    `;
+  }).join("");
+}
+
+function toggleMilestone(id, val) {
+  state.milestones[id] = val;
+  saveState();
+  renderLedgerline();
+}
+
+function toggleReadme(idx, val) {
+  state.readme[idx] = val;
+  saveState();
+  renderLedgerline();
+}
+
+// DSA Tab
+function initDsaFilter() {
+  const sel = document.getElementById("dsaPatternFilter");
+  DSA_PATTERNS.forEach(p => {
+    const opt = document.createElement("option");
+    opt.value = p.pattern;
+    opt.textContent = `${p.pattern} (${p.problems.length})`;
+    sel.appendChild(opt);
   });
 }
 
-/* ---- STATS ---- */
-function updateStats() {
-  const dayNum = getDayNum();
-  document.getElementById('dayNum').textContent = dayNum;
-  document.getElementById('statDay').textContent = dayNum;
-  document.getElementById('statDaysLeft').textContent = Math.max(0, 60 - dayNum);
-  document.getElementById('statApps').textContent = applications.length;
+function renderDsa() {
+  const search = document.getElementById("dsaSearch").value.trim().toLowerCase();
+  const patFilter = document.getElementById("dsaPatternFilter").value;
+  const stFilter = document.getElementById("dsaStatusFilter").value;
+
+  const html = DSA_PATTERNS.filter(p => patFilter === "ALL" || p.pattern === patFilter).map(p => {
+    const filtered = p.problems.filter(([id, name]) => {
+      const st = state.dsaStatus[id] || "unsolved";
+      if (stFilter === "redo" && !(st === "yellow" || st === "red")) return false;
+      if (stFilter !== "ALL" && stFilter !== "redo" && st !== stFilter) return false;
+      if (search && !String(id).includes(search) && !name.toLowerCase().includes(search)) return false;
+      return true;
+    });
+
+    if (!filtered.length) return "";
+
+    const solvedCount = p.problems.filter(([id]) => state.dsaStatus[id]).length;
+
+    return `
+      <div style="margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--border);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div>
+            <strong>${p.pattern}</strong>
+            <span class="badge ${p.priority === 'P0' ? 'badge-red' : p.priority === 'P1' ? 'badge-yellow' : 'badge-blue'}" style="margin-left:6px;">${p.priority}</span>
+            <span style="font-size:0.78rem;color:var(--text-muted);margin-left:8px;">Days ${p.days}</span>
+          </div>
+          <span style="font-family:var(--font-mono);font-size:0.8rem;color:var(--text-muted);">${solvedCount}/${p.problems.length}</span>
+        </div>
+        <div class="dsa-chip-row">
+          ${filtered.map(([id, name]) => {
+            const st = state.dsaStatus[id];
+            return `<span class="dsa-chip ${st ? 'status-' + st : ''}" onclick="cycleDsaStatus(${id})">
+              #${id} ${name} ${st ? '['+st[0].toUpperCase()+']' : ''}
+            </span>`;
+          }).join("")}
+        </div>
+      </div>
+    `;
+  }).join("");
+
+  document.getElementById("dsaPatternsContainer").innerHTML = html || `<p style="color:var(--text-muted);">No matching problems.</p>`;
 }
 
-/* ---- INIT ---- */
-function init() {
-  updateStats();
-  loadTodayTasks();
-  loadWeekTasks();
-  loadLeet();
-  loadTodayNote();
-  renderApps();
-  buildHeatGrid();
-  renderHabitLog();
-  initNotes();
+// 72 Questions Tab
+function renderQuestions() {
+  const search = document.getElementById("qSearch").value.trim().toLowerCase();
+  const cat = document.getElementById("qCatFilter").value;
+  const st = document.getElementById("qStatusFilter").value;
+
+  const filtered = QUESTIONS.filter(([id, category, q, a]) => {
+    const done = !!state.questionsDone[id];
+    if (cat !== "ALL" && category !== cat) return false;
+    if (st === "CHECKED" && !done) return false;
+    if (st === "UNCHECKED" && done) return false;
+    if (search && !q.toLowerCase().includes(search) && !a.toLowerCase().includes(search) && !String(id).includes(search)) return false;
+    return true;
+  });
+
+  document.getElementById("questionsContainer").innerHTML = filtered.map(([id, category, q, a]) => {
+    const done = !!state.questionsDone[id];
+    return `
+      <div class="q-item" id="qitem-${id}">
+        <div class="q-header" onclick="document.getElementById('qitem-${id}').classList.toggle('open')">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <input type="checkbox" ${done ? 'checked' : ''} onclick="event.stopPropagation();toggleQuestion(${id}, this.checked)" style="width:16px;height:16px;accent-color:var(--green);">
+            <span style="font-family:var(--font-mono);color:var(--text-muted);font-size:0.8rem;">#${id}</span>
+            <span style="${done ? 'text-decoration:line-through;color:var(--text-muted);' : 'font-weight:500;'}">${q}</span>
+          </div>
+          <span class="badge badge-blue">${category}</span>
+        </div>
+        <div class="q-body">
+          <strong>Short answer:</strong> ${a}
+        </div>
+      </div>
+    `;
+  }).join("");
 }
 
-init();
+function toggleQuestion(id, val) {
+  state.questionsDone[id] = val;
+  saveState();
+  renderQuestions();
+}
+
+function pickRandomQuestion() {
+  const unrehearsed = QUESTIONS.filter(([id]) => !state.questionsDone[id]);
+  const pool = unrehearsed.length ? unrehearsed : QUESTIONS;
+  const [id, cat, q, a] = pool[Math.floor(Math.random() * pool.length)];
+  const box = document.getElementById("randomQBox");
+  box.style.display = "block";
+  box.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>Drill #${id} (${cat}): ${q}</strong>
+      <button onclick="this.nextElementSibling.style.display='block';this.remove();" style="padding:3px 8px;font-size:0.75rem;">Reveal Answer</button>
+      <span style="display:none;margin-top:6px;color:var(--text);">${a}</span>
+    </div>
+  `;
+}
+
+// Design & STAR Stories
+function renderStarStories() {
+  document.getElementById("starStoriesContainer").innerHTML = STAR_STORIES.map(s => `
+    <div style="margin-bottom:12px;padding-bottom:12px;border-bottom:1px solid var(--border);">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>${s.title}</strong>
+        <span style="font-size:0.75rem;color:var(--accent);">${s.material}</span>
+      </div>
+      <div style="font-size:0.78rem;color:var(--text-muted);margin:3px 0 6px;">Cover: ${s.cover}</div>
+      <textarea placeholder="Draft S-T-A-R bullets (2 min spoken)..." onchange="saveStar('${s.id}', this.value)">${escapeHtml(state.starNotes[s.id] || '')}</textarea>
+    </div>
+  `).join("");
+}
+
+function saveStar(id, val) {
+  state.starNotes[id] = val;
+  saveState();
+}
+
+// Accountability & Sheet Tab
+function renderAccountability() {
+  document.getElementById("mockTableBody").innerHTML = MOCK_SCHEDULE.map((m, idx) => `
+    <tr>
+      <td><code>Day ${m.day}</code></td>
+      <td>${m.type}</td>
+      <td>${m.pass}</td>
+      <td><input type="text" style="width:80px;" placeholder="Score" value="${escapeAttr(state.mockScores[idx] || '')}" onchange="saveMock(${idx}, this.value)"></td>
+    </tr>
+  `).join("");
+
+  document.getElementById("sheetTableBody").innerHTML = DAYS_DATA.map(d => {
+    const l = state.days[d.day];
+    const done = l.morningDone && l.afternoonDone && l.eveningDone;
+    return `
+      <tr>
+        <td><a href="#" onclick="event.preventDefault();switchToDay(${d.day})" style="color:var(--accent);font-family:var(--font-mono);">D${d.day}</a></td>
+        <td style="white-space:nowrap;">${d.date}</td>
+        <td>${d.title}</td>
+        <td>${done ? '<span style="color:var(--green);font-weight:700;">Y</span>' : '<span style="color:var(--text-muted);">N</span>'}</td>
+        <td>${l.dsaPlanned} / ${l.dsaUnaided}</td>
+        <td>${l.redosDue} / ${l.redosDone}</td>
+        <td>${l.spokenAnswers}</td>
+        <td>${l.appsSent} / ${l.referralsSent} / ${l.replies}</td>
+        <td>${escapeHtml(l.mockScore || '-')}</td>
+        <td>${escapeHtml(l.sleepHours || '-')} / ${escapeHtml(l.energy || '-')}</td>
+        <td>${l.commitUrl ? `<a href="${escapeAttr(l.commitUrl)}" target="_blank" style="color:var(--accent);">link</a>` : '-'}</td>
+        <td style="max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(l.notes || '-')}</td>
+      </tr>
+    `;
+  }).join("");
+}
+
+function saveMock(idx, val) {
+  state.mockScores[idx] = val;
+  saveState();
+}
+
+function switchToDay(dayNum) {
+  document.querySelector('[data-tab="daily"]').click();
+  selectDay(dayNum);
+}
+
+// Export / Import / Reset
+function exportData() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `java-backend-sprint-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+}
+
+function importData(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      const parsed = JSON.parse(ev.target.result);
+      state = { ...defaultState(), ...parsed };
+      saveState();
+      initAll();
+      alert("Backup imported successfully.");
+    } catch (err) {
+      alert("Invalid JSON file.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function resetAll() {
+  if (!confirm("Reset all sprint progress, logs, and notes?")) return;
+  state = defaultState();
+  saveState();
+  initAll();
+}
+
+function escapeHtml(str) {
+  return String(str || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function escapeAttr(str) {
+  return String(str || "").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function initAll() {
+  renderStatsBar();
+  renderDaySelector();
+  renderDayDetail();
+  renderLedgerline();
+  renderDsa();
+  renderQuestions();
+  renderStarStories();
+  renderAccountability();
+}
+
+initDsaFilter();
+initAll();
 </script>
 </body>
 </html>
